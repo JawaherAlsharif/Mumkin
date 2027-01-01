@@ -24,6 +24,7 @@ interface ApiMyHackathonHome {
   submissionDeadline: string | null;
   myTeamId: number | null;
   participationType: "solo" | "team";
+  applicationStatus: "pending" | "accepted" | "rejected";
   tags: string[];
   branding: BrandingPayload | null;
 }
@@ -42,11 +43,19 @@ interface UiHomeHackathon {
 }
 
 function toUiHomeHackathon(h: ApiMyHackathonHome): UiHomeHackathon {
-  // status mapping
+  // status mapping — the organizer's decision comes first, same as the workspace page
   let status = "نشط";
   let statusColor = "#10b981";
   let statusBg = "#f0fdf4";
-  if (h.status === "published") {
+  if (h.applicationStatus === "pending") {
+    status = "قيد المراجعة";
+    statusColor = "#f59e0b";
+    statusBg = "#fffbeb";
+  } else if (h.applicationStatus === "rejected") {
+    status = "مرفوض";
+    statusColor = "#ef4444";
+    statusBg = "#fef2f2";
+  } else if (h.status === "published") {
     if (h.myTeamId || h.participationType === "solo") {
       status = "مقبول";
     } else {
@@ -64,7 +73,11 @@ function toUiHomeHackathon(h: ApiMyHackathonHome): UiHomeHackathon {
 
   // note
   let note = "";
-  if (h.status === "completed") {
+  if (h.applicationStatus === "pending") {
+    note = "طلب تسجيلك قيد المراجعة من قِبل المنظم. ستتلقى إيميلاً عند اتخاذ القرار.";
+  } else if (h.applicationStatus === "rejected") {
+    note = "نأسف، لم يتم قبول طلب مشاركتك في هذا الهاكاثون.";
+  } else if (h.status === "completed") {
     note = "انتهى الهاكاثون. يمكنك مراجعة المشروع والتقييمات.";
   } else if (h.myTeamId) {
     note = "تم القبول في فريقك. تابع تقدّمك في مساحة العمل.";
@@ -128,12 +141,12 @@ function HomeView() {
 
   // Filter by tab — driven by the displayed status badge:
   //   "active" = hackathon running + participant accepted
-  //   "pending review" = registered but no team yet
-  //   "completed" = hackathon finished
+  //   "pending review" = waiting for the organizer's decision, or registered but no team yet
+  //   "completed" = hackathon finished, or the application was declined
   const filteredHackathons = hackathons.filter((h) => {
     if (hackTab === "نشط") return h.status === "نشط" || h.status === "مقبول";
-    if (hackTab === "قيد المراجعة") return h.status === "بانتظار فريق";
-    if (hackTab === "مكتمل") return h.status === "مكتمل";
+    if (hackTab === "قيد المراجعة") return h.status === "قيد المراجعة" || h.status === "بانتظار فريق";
+    if (hackTab === "مكتمل") return h.status === "مكتمل" || h.status === "مرفوض";
     return true;
   });
 
@@ -180,7 +193,7 @@ function HomeView() {
           </svg>
 
           {/* Small decorative shapes */}
-          <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
+          <div className="hero-shapes absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
             <div className="absolute top-20 left-32 w-3 h-3 bg-yellow-400 rounded-full opacity-70"></div>
             <div className="absolute top-40 right-48 w-2 h-2 bg-cyan-400 rounded-full opacity-60"></div>
             <div className="absolute bottom-32 left-48 w-2.5 h-2.5 bg-green-400 rounded-full opacity-70"></div>
@@ -196,7 +209,7 @@ function HomeView() {
           </div>
 
           {/* Floating Icons */}
-          <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
+          <div className="hero-icons absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
             <div className="absolute top-20 right-32 w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center rotate-12 animate-float" style={{ animation: 'float 6s ease-in-out infinite' }}>
               <Trophy className="w-6 h-6 text-yellow-600" />
             </div>
@@ -236,17 +249,17 @@ function HomeView() {
               انضم إلى أفضل الهاكاثونات التقنية وطوّر مهاراتك من خلال تحديات حقيقية،<br />
               تنافس مع المبدعين واربح جوائز قيّمة.
             </p>
-            <div className="flex items-center justify-center gap-4">
+            <div className="flex items-center justify-center gap-3 sm:gap-4">
               <button
                 onClick={() => navigate("/participant/hackathons")}
-                className="px-10 py-4 rounded-xl bg-[#e35654] text-white hover:bg-[#cc4a48] shadow-lg shadow-[#e35654]/30 transition-all hover:shadow-xl hover:-translate-y-0.5"
+                className="px-4 sm:px-10 py-3.5 sm:py-4 text-sm sm:text-base whitespace-nowrap rounded-xl bg-[#e35654] text-white hover:bg-[#cc4a48] shadow-lg shadow-[#e35654]/30 transition-all hover:shadow-xl hover:-translate-y-0.5"
                 style={{ fontWeight: 600 }}
               >
                 استكشف الهاكاثونات
               </button>
               <button
                 onClick={() => navigate("/participant/workspace")}
-                className="px-10 py-4 rounded-xl bg-white text-gray-700 border-2 border-gray-200 hover:border-[#e35654] hover:text-[#e35654] hover:bg-red-50 transition-all hover:-translate-y-0.5"
+                className="px-4 sm:px-10 py-3.5 sm:py-4 text-sm sm:text-base whitespace-nowrap rounded-xl bg-white text-gray-700 border-2 border-gray-200 hover:border-[#e35654] hover:text-[#e35654] hover:bg-red-50 transition-all hover:-translate-y-0.5"
                 style={{ fontWeight: 600 }}
               >
                 مساحة العمل
@@ -337,7 +350,7 @@ function HomeView() {
               <p className="text-gray-400 text-sm text-center py-6">لا توجد هاكاثونات في هذه الحالة</p>
             ) : (
               filteredHackathons.map((h) => (
-                <div key={h.id} className="flex items-center gap-4 p-4 rounded-xl border border-gray-100 hover:border-gray-200 transition-colors">
+                <div key={h.id} className="flex flex-wrap sm:flex-nowrap items-center gap-4 p-4 rounded-xl border border-gray-100 hover:border-gray-200 transition-colors">
                   <div className="relative w-16 h-14 rounded-xl overflow-hidden flex-shrink-0">
                     <HackathonCover branding={h.branding} id={h.id} compact />
                   </div>
@@ -365,7 +378,7 @@ function HomeView() {
                   </div>
                   <button
                     onClick={() => navigate(`/participant/workspace?id=${h.id}`)}
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#e35654] text-white text-xs hover:bg-[#cc4a48] transition-colors flex-shrink-0"
+                    className="flex items-center justify-center gap-1.5 w-full sm:w-auto px-3 py-2 rounded-xl bg-[#e35654] text-white text-xs hover:bg-[#cc4a48] transition-colors flex-shrink-0"
                     style={{ fontWeight: 600 }}
                   >
                     <Play className="w-3 h-3" />

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowRight, Users, Mail, Search, ChevronDown, Copy, Ban, Edit2, AlertTriangle, UserPlus, X, Send } from 'lucide-react';
 import { toast } from 'sonner';
@@ -93,6 +93,14 @@ export function HackathonTeams() {
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
+  const editPanelRef = useRef<HTMLDivElement>(null);
+
+  // On small screens the edit panel sits below the list, so bring it into view
+  useEffect(() => {
+    if (selectedMember && window.matchMedia('(max-width: 1399px)').matches) {
+      editPanelRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [selectedMember?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [filterDepartment, setFilterDepartment] = useState<Section | 'all'>('all');
   const [filterPermissions, setFilterPermissions] = useState<'all' | 'manager' | 'staff'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -319,11 +327,11 @@ export function HackathonTeams() {
       {/* Header */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0 w-full md:w-auto md:flex-1">
               <Link
                 to={`/admin/hackathon/${id}`}
-                className="w-9 h-9 rounded-xl flex items-center justify-center bg-gray-50 text-gray-600 hover:bg-gray-100 transition-all"
+                className="w-9 h-9 flex-shrink-0 rounded-xl flex items-center justify-center bg-gray-50 text-gray-600 hover:bg-gray-100 transition-all"
               >
                 <ArrowRight className="w-5 h-5" />
               </Link>
@@ -338,7 +346,7 @@ export function HackathonTeams() {
             </div>
             <button 
               onClick={() => setShowAddMemberModal(true)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm hover:bg-blue-700 shadow-lg shadow-blue-600/20 transition-all" 
+              className="w-full md:w-auto flex-shrink-0 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm hover:bg-blue-700 shadow-lg shadow-blue-600/20 transition-all" 
               style={{ fontWeight: 600 }}
             >
               <UserPlus className="w-4 h-4" />
@@ -349,19 +357,19 @@ export function HackathonTeams() {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <div className="flex gap-6">
+        <div className="flex flex-col min-[1400px]:flex-row gap-6">
           {/* Main Content */}
-          <div className="flex-1">
+          <div className="flex-1 min-w-0 min-[1400px]:min-w-[auto]">
             {/* Stats Cards */}
-            <div className="grid grid-cols-3 gap-4 mb-6">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-6">
               <button
                 onClick={() => setActiveTab('all')}
-                className={`bg-white rounded-2xl border p-6 flex items-center justify-between transition-all cursor-pointer ${
+                className={`bg-white rounded-2xl border p-3 sm:p-6 flex flex-col-reverse sm:flex-row items-center justify-end sm:justify-between gap-2 text-center transition-all cursor-pointer ${
                   activeTab === 'all' ? 'border-blue-500 shadow-lg shadow-blue-500/20' : 'border-gray-100 hover:border-gray-200'
                 }`}
               >
                 <div>
-                  <p className="text-sm text-gray-500 mb-1">إجمالي الأعضاء</p>
+                  <p className="text-xs sm:text-sm text-gray-500 mb-1">إجمالي الأعضاء</p>
                   <p className="text-3xl text-gray-900" style={{ fontWeight: 700 }}>{totalMembers}</p>
                 </div>
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
@@ -373,12 +381,12 @@ export function HackathonTeams() {
 
               <button
                 onClick={() => setActiveTab('active')}
-                className={`bg-white rounded-2xl border p-6 flex items-center justify-between transition-all cursor-pointer ${
+                className={`bg-white rounded-2xl border p-3 sm:p-6 flex flex-col-reverse sm:flex-row items-center justify-end sm:justify-between gap-2 text-center transition-all cursor-pointer ${
                   activeTab === 'active' ? 'border-green-500 shadow-lg shadow-green-500/20' : 'border-gray-100 hover:border-gray-200'
                 }`}
               >
                 <div>
-                  <p className="text-sm text-gray-500 mb-1">المسؤولون النشطون</p>
+                  <p className="text-xs sm:text-sm text-gray-500 mb-1">المسؤولون النشطون</p>
                   <p className="text-3xl text-gray-900" style={{ fontWeight: 700 }}>{activeMembers}</p>
                 </div>
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
@@ -390,12 +398,12 @@ export function HackathonTeams() {
 
               <button
                 onClick={() => setActiveTab('pending')}
-                className={`bg-white rounded-2xl border p-6 flex items-center justify-between transition-all cursor-pointer ${
+                className={`bg-white rounded-2xl border p-3 sm:p-6 flex flex-col-reverse sm:flex-row items-center justify-end sm:justify-between gap-2 text-center transition-all cursor-pointer ${
                   activeTab === 'pending' ? 'border-orange-500 shadow-lg shadow-orange-500/20' : 'border-gray-100 hover:border-gray-200'
                 }`}
               >
                 <div>
-                  <p className="text-sm text-gray-500 mb-1">دعوات معلقة</p>
+                  <p className="text-xs sm:text-sm text-gray-500 mb-1">دعوات معلقة</p>
                   <p className="text-3xl text-gray-900" style={{ fontWeight: 700 }}>{pendingInvites}</p>
                 </div>
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
@@ -408,8 +416,8 @@ export function HackathonTeams() {
 
             {/* Filters and Search */}
             <div className="bg-white rounded-2xl border border-gray-100 mb-4 p-4">
-              <div className="flex items-center gap-4">
-                <div className="flex-1 relative">
+              <div className="flex flex-wrap items-center gap-3 lg:gap-4">
+                <div className="w-full sm:w-auto sm:flex-1 relative">
                   <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
                     type="text"
@@ -420,11 +428,11 @@ export function HackathonTeams() {
                   />
                 </div>
                 
-                <div className="relative">
+                <div className="relative flex-1 sm:flex-none">
                   <select
                     value={filterDepartment}
                     onChange={(e) => setFilterDepartment(e.target.value as Section | 'all')}
-                    className="appearance-none px-4 py-2.5 pr-10 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-blue-500"
+                    className="w-full appearance-none px-3 sm:px-4 py-2.5 pr-3 pl-7 sm:pl-4 sm:pr-10 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-blue-500"
                     style={{ fontWeight: 600 }}
                   >
                     <option value="all">كل الأقسام</option>
@@ -435,11 +443,11 @@ export function HackathonTeams() {
                   <ChevronDown className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                 </div>
 
-                <div className="relative">
+                <div className="relative flex-1 sm:flex-none">
                   <select
                     value={filterPermissions}
                     onChange={(e) => setFilterPermissions(e.target.value as 'all' | 'manager' | 'staff')}
-                    className="appearance-none px-4 py-2.5 pr-10 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-blue-500"
+                    className="w-full appearance-none px-3 sm:px-4 py-2.5 pr-3 pl-7 sm:pl-4 sm:pr-10 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-blue-500"
                     style={{ fontWeight: 600 }}
                   >
                     <option value="all">كل الأدوار</option>
@@ -449,7 +457,7 @@ export function HackathonTeams() {
                   <ChevronDown className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                 </div>
 
-                <div className={`px-4 py-2.5 rounded-xl text-white text-sm ${
+                <div className={`w-full sm:w-auto text-center px-4 py-2.5 rounded-xl text-white text-sm ${
                   activeTab === 'all' ? 'bg-blue-600' :
                   activeTab === 'active' ? 'bg-green-600' :
                   'bg-orange-600'
@@ -463,7 +471,7 @@ export function HackathonTeams() {
 
             {/* Table */}
             <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
-              <table className="w-full">
+              <table className="stack-table w-full">
                 <thead>
                   <tr className="border-b border-gray-100 bg-gray-50">
                     <th className="text-right px-6 py-4 text-sm text-gray-500" style={{ fontWeight: 600 }}>الصورة</th>
@@ -482,35 +490,35 @@ export function HackathonTeams() {
                       className="border-b border-gray-100 hover:bg-gray-50 transition-colors cursor-pointer"
                       onClick={() => setSelectedMember(member)}
                     >
-                      <td className="px-6 py-4">
+                      <td className="cell-photo px-6 py-4">
                         <img 
                           src={member.avatar} 
                           alt={member.name}
                           className="w-10 h-10 rounded-full object-cover"
                         />
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="cell-title px-6 py-4">
                         <div>
                           <p className="text-sm text-gray-900" style={{ fontWeight: 600 }}>{member.name}</p>
                           <p className="text-xs text-gray-500">{member.email}</p>
                         </div>
                       </td>
-                      <td className="px-6 py-4">
+                      <td data-label="القسم" className="px-6 py-4">
                         <span className={`px-3 py-1 rounded-lg text-xs ${member.departmentColor}`} style={{ fontWeight: 600 }}>
                           {member.department}
                         </span>
                       </td>
-                      <td className="px-6 py-4">
+                      <td data-label="مستوى الوصول" className="px-6 py-4">
                         <span className="text-sm text-gray-700">{member.accessLevel}</span>
                       </td>
-                      <td className="px-6 py-4">
+                      <td data-label="الحالة" className="px-6 py-4">
                         <div className="flex items-center gap-2">
                           <div className={`w-2 h-2 rounded-full ${member.status === 'نشط' ? 'bg-green-500' : 'bg-orange-500'}`}></div>
                           <span className="text-sm text-gray-700">{member.status}</span>
                         </div>
                       </td>
-                      <td className="px-6 py-4">
-                        <div className="space-y-1">
+                      <td data-label="الصلاحيات" className="px-6 py-4">
+                        <div className="space-y-1 w-36 lg:w-auto">
                           <div className="flex items-center gap-2">
                             <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
                               <div 
@@ -525,7 +533,7 @@ export function HackathonTeams() {
                           </p>
                         </div>
                       </td>
-                      <td className="px-6 py-4">
+                      <td data-label="الإجراءات" className="px-6 py-4">
                         <div className="flex items-center gap-1">
                           <button
                             className="w-8 h-8 rounded-lg bg-gray-50 text-gray-600 flex items-center justify-center hover:bg-gray-100 transition-colors"
@@ -631,9 +639,9 @@ export function HackathonTeams() {
             )}
           </div>
 
-          {/* Sidebar */}
-          <div className="w-80 flex-shrink-0">
-            <div className="bg-white rounded-2xl border border-gray-100 p-6 sticky top-6">
+          {/* Sidebar — below the list on small screens, so it appears only for a selected member */}
+          <div ref={editPanelRef} className={`w-full min-[1400px]:w-80 flex-shrink-0 scroll-mt-20 ${selectedMember ? "" : "hidden min-[1400px]:block"}`}>
+            <div className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-6 min-[1400px]:sticky min-[1400px]:top-6">
               <h3 className="text-lg text-gray-900 mb-1" style={{ fontWeight: 700 }}>
                 {selectedMember ? 'تحرير الصلاحيات' : 'اختر عضواً'}
               </h3>

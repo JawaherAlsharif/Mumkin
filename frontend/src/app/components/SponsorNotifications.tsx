@@ -188,7 +188,7 @@ export function SponsorNotifications() {
       <div className="bg-gray-50 min-h-screen">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-6">
           {/* Filter Tabs */}
-          <div className="flex items-center gap-1.5 bg-white rounded-xl border border-gray-100 p-1 mb-6 w-fit">
+          <div className="tab-strip flex items-center gap-1.5 bg-white rounded-xl border border-gray-100 p-1 mb-6 w-fit">
             {filterTabs.map((tab) => (
               <button
                 key={tab}

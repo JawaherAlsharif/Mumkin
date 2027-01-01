@@ -915,7 +915,7 @@ function WorkspaceDetails({ hackathon }: { hackathon: UiMyHackathon }) {
         <div className="absolute top-6 right-4 sm:right-8 left-4 sm:left-8 flex items-start justify-between gap-4 z-10">
           <button
             onClick={() => navigate("/participant/workspace")}
-            className="flex items-center gap-2 text-white/90 hover:text-white text-sm transition-colors px-3 py-1.5 rounded-full bg-black/20 backdrop-blur-md"
+            className="flex flex-shrink-0 items-center gap-2 text-white/90 hover:text-white text-xs sm:text-sm transition-colors px-3 py-1.5 rounded-full bg-black/20 backdrop-blur-md"
             style={{ fontWeight: 500 }}
           >
             <ArrowLeft className="w-4 h-4" style={{ transform: "scaleX(-1)" }} />
@@ -979,7 +979,7 @@ function WorkspaceDetails({ hackathon }: { hackathon: UiMyHackathon }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid lg:grid-cols-4 gap-6">
           {/* ── Sidebar Cards ── */}
-          <div className="lg:col-span-1 space-y-3 order-2 lg:order-1">
+          <div className="lg:col-span-1 flex lg:block gap-2 lg:gap-0 lg:space-y-3">
             {/* Hide the Team tab entirely for solo participants — no team
                 exists, so the section has nothing to show. */}
             {sidebarCards
@@ -995,7 +995,7 @@ function WorkspaceDetails({ hackathon }: { hackathon: UiMyHackathon }) {
                 <button
                   key={card.tab}
                   onClick={() => handleTabChange(card.tab)}
-                  className="w-full text-right rounded-2xl p-4 transition-all hover:shadow-md group"
+                  className="flex-1 lg:w-full text-center sm:text-right rounded-2xl px-1 py-2.5 sm:p-2.5 lg:p-4 transition-all hover:shadow-md group"
                   style={{
                     background: isActive
                       ? `linear-gradient(135deg, ${card.color}15 0%, ${card.color}08 100%)`
@@ -1004,16 +1004,16 @@ function WorkspaceDetails({ hackathon }: { hackathon: UiMyHackathon }) {
                     transform: isActive ? "scale(1.02)" : "scale(1)",
                   }}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2 lg:gap-3">
                     <div
-                      className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110"
+                      className="w-9 h-9 lg:w-11 lg:h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110"
                       style={{ background: card.bg }}
                     >
                       <Icon className="w-5 h-5" style={{ color: card.color }} />
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <p className="text-gray-900 text-sm" style={{ fontWeight: 700 }}>
+                    <div className="sm:flex-1 min-w-0">
+                      <div className="flex items-center gap-1 sm:gap-2">
+                        <p className="text-gray-900 text-xs sm:text-sm" style={{ fontWeight: 700 }}>
                           {card.label}
                         </p>
                         {showBadge && (
@@ -1025,11 +1025,11 @@ function WorkspaceDetails({ hackathon }: { hackathon: UiMyHackathon }) {
                           </span>
                         )}
                       </div>
-                      <p className="text-gray-400" style={{ fontSize: "0.68rem" }}>
+                      <p className="hidden lg:block text-gray-400" style={{ fontSize: "0.68rem" }}>
                         {card.desc}
                       </p>
                     </div>
-                    <ChevronLeft className="w-4 h-4 text-gray-300 flex-shrink-0" />
+                    <ChevronLeft className="hidden lg:block w-4 h-4 text-gray-300 flex-shrink-0" />
                   </div>
                 </button>
               );
@@ -1037,7 +1037,7 @@ function WorkspaceDetails({ hackathon }: { hackathon: UiMyHackathon }) {
           </div>
 
           {/* ── Main Content ── */}
-          <div className="lg:col-span-3 order-1 lg:order-2">
+          <div className="lg:col-span-3 min-w-0">
             {activeTab === "home" && <HomeTab hackathon={hackathon} />}
             {activeTab === "team" && <TeamTab hackathonId={hackathon.id} hackathonHasTeam={hackathon.hasTeam} />}
             {activeTab === "submission" && <SubmissionTab hackathonId={hackathon.id} />}
@@ -1401,7 +1401,7 @@ function TeamTab({ hackathonId, hackathonHasTeam }: { hackathonId: number; hacka
           </span>
         </div>
 
-        <div className="grid gap-4">
+        <div className="grid grid-cols-1 gap-4">
           {members.map((member, i) => {
             const color = TEAM_MEMBER_COLORS[i % TEAM_MEMBER_COLORS.length];
             const initial = member.fullName.charAt(0) || "؟";
@@ -1428,7 +1428,7 @@ function TeamTab({ hackathonId, hackathonHasTeam }: { hackathonId: number; hacka
                       )}
                     </p>
                   </div>
-                  <p className="text-gray-400 text-xs" dir="ltr">{member.email}</p>
+                  <p className="text-gray-400 text-xs truncate" dir="ltr">{member.email}</p>
                 </div>
 
                 {member.isLeader && (
@@ -1658,7 +1658,7 @@ function TransferLeadershipDialog({
                 />
                 <div className="flex-1 min-w-0">
                   <p className="text-gray-900 text-sm" style={{ fontWeight: 600 }}>{m.fullName}</p>
-                  <p className="text-gray-400 text-xs" dir="ltr">{m.email}</p>
+                  <p className="text-gray-400 text-xs truncate" dir="ltr">{m.email}</p>
                 </div>
               </label>
             ))
@@ -1934,7 +1934,7 @@ function ManageTeamDialog({
                         </span>
                       )}
                     </p>
-                    <p className="text-gray-400 text-xs" dir="ltr">{member.email}</p>
+                    <p className="text-gray-400 text-xs truncate" dir="ltr">{member.email}</p>
                   </div>
                   {member.isLeader && (
                     <span
@@ -2300,7 +2300,7 @@ function TeamChat({
         <button
           onClick={handleSend}
           disabled={sending || !draft.trim()}
-          className="w-11 h-11 rounded-xl flex items-center justify-center text-white transition-colors disabled:opacity-50"
+          className="w-11 h-11 flex-shrink-0 rounded-xl flex items-center justify-center text-white transition-colors disabled:opacity-50"
           style={{ background: "#e35654" }}
           title="إرسال"
         >

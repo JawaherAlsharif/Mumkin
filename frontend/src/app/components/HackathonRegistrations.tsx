@@ -559,11 +559,11 @@ export function HackathonRegistrations() {
       {/* Header */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0 w-full md:w-auto md:flex-1">
               <Link
                 to={`/admin/hackathon/${id}`}
-                className="w-9 h-9 rounded-xl flex items-center justify-center bg-gray-50 text-gray-600 hover:bg-gray-100 transition-all"
+                className="w-9 h-9 flex-shrink-0 rounded-xl flex items-center justify-center bg-gray-50 text-gray-600 hover:bg-gray-100 transition-all"
               >
                 <ArrowRight className="w-5 h-5" />
               </Link>
@@ -578,7 +578,7 @@ export function HackathonRegistrations() {
             </div>
             <button
               onClick={handleExportCSV}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-sm hover:bg-gray-50 transition-all"
+              className="w-full md:w-auto flex-shrink-0 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 text-gray-700 text-sm hover:bg-gray-50 transition-all"
               style={{ fontWeight: 600 }}
             >
               <FileDown className="w-4 h-4" />
@@ -705,10 +705,10 @@ export function HackathonRegistrations() {
         })()}
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
           <button
             onClick={() => setFilterStatus('all')}
-            className={`bg-white rounded-2xl border p-6 text-right transition-all ${
+            className={`bg-white rounded-2xl border p-4 sm:p-6 text-right transition-all ${
               filterStatus === 'all' ? 'border-blue-500 shadow-lg shadow-blue-500/20' : 'border-gray-100 hover:border-gray-200'
             }`}
           >
@@ -732,7 +732,7 @@ export function HackathonRegistrations() {
 
           <button
             onClick={() => setFilterStatus('قيد الانتظار')}
-            className={`bg-white rounded-2xl border p-6 text-right transition-all ${
+            className={`bg-white rounded-2xl border p-4 sm:p-6 text-right transition-all ${
               filterStatus === 'قيد الانتظار' ? 'border-yellow-500 shadow-lg shadow-yellow-500/20' : 'border-gray-100 hover:border-gray-200'
             }`}
           >
@@ -752,7 +752,7 @@ export function HackathonRegistrations() {
 
           <button
             onClick={() => setFilterStatus('تم القبول')}
-            className={`bg-white rounded-2xl border p-6 text-right transition-all ${
+            className={`bg-white rounded-2xl border p-4 sm:p-6 text-right transition-all ${
               filterStatus === 'تم القبول' ? 'border-green-500 shadow-lg shadow-green-500/20' : 'border-gray-100 hover:border-gray-200'
             }`}
           >
@@ -770,7 +770,7 @@ export function HackathonRegistrations() {
 
           <button
             onClick={() => setFilterStatus('تم الرفض')}
-            className={`bg-white rounded-2xl border p-6 text-right transition-all ${
+            className={`bg-white rounded-2xl border p-4 sm:p-6 text-right transition-all ${
               filterStatus === 'تم الرفض' ? 'border-[#e35654] shadow-lg shadow-red-500/20' : 'border-gray-100 hover:border-gray-200'
             }`}
           >
@@ -819,8 +819,8 @@ export function HackathonRegistrations() {
 
         {/* Search and Actions */}
         <div className="bg-white rounded-2xl border border-gray-100 p-4 mb-4">
-          <div className="flex items-center gap-3">
-            <div className="relative flex-1">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 sm:gap-3">
+            <div className="relative w-full lg:w-auto lg:flex-1">
               <input
                 type="text"
                 placeholder={`ابحث ${filteredRegistrations.length} من أصل ${totalRegistrations} طلب...`}
@@ -830,7 +830,7 @@ export function HackathonRegistrations() {
               />
             </div>
 
-            <label className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-sm cursor-pointer hover:bg-gray-50">
+            <label className="flex-[1_1_40%] md:flex-1 lg:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl border border-gray-200 text-sm cursor-pointer hover:bg-gray-50">
               <input
                 type="checkbox"
                 checked={selectedIds.length === currentRegistrations.length && currentRegistrations.length > 0}
@@ -842,7 +842,7 @@ export function HackathonRegistrations() {
 
             <button
               onClick={handleAcceptSelected}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-green-600 text-white text-sm hover:bg-green-700 transition-all"
+              className="flex-[1_1_40%] md:flex-1 lg:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-green-600 text-white text-sm hover:bg-green-700 transition-all"
               style={{ fontWeight: 600 }}
             >
               <Check className="w-4 h-4" />
@@ -851,7 +851,7 @@ export function HackathonRegistrations() {
 
             <button
               onClick={handleRejectSelected}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#cc4a48] text-white text-sm hover:bg-[#a93b39] transition-all"
+              className="flex-[1_1_40%] md:flex-1 lg:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-[#cc4a48] text-white text-sm hover:bg-[#a93b39] transition-all"
               style={{ fontWeight: 600 }}
             >
               <X className="w-4 h-4" />
@@ -868,7 +868,7 @@ export function HackathonRegistrations() {
                   ? `متاح يوم ${formatDateAr(notifyGate.announcementDate)}`
                   : 'إرسال إيميلات القبول/الرفض'
               }
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm transition-all ${
+              className={`flex-[1_1_40%] md:flex-1 lg:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl border text-sm transition-all ${
                 notifyGate.unlocked
                   ? 'border-gray-200 text-gray-700 hover:bg-gray-50'
                   : 'border-gray-200 text-gray-400 bg-gray-50 cursor-not-allowed'
@@ -884,7 +884,7 @@ export function HackathonRegistrations() {
 
         {/* Table */}
         <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden mb-6">
-          <table className="w-full">
+          <table className="stack-table w-full">
             <thead>
               <tr className="border-b border-gray-100 bg-gray-50">
                 <th className="text-right px-6 py-4 text-sm text-gray-500" style={{ fontWeight: 600 }}>#</th>
@@ -919,7 +919,7 @@ export function HackathonRegistrations() {
                 };
                 return (
                   <tr key={group.kind === 'team' ? `team-${group.teamId}` : `solo-${group.reg.id}`} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
-                    <td className="px-6 py-4">
+                    <td className="cell-select px-6 py-4">
                       <input
                         type="checkbox"
                         checked={allSelected}
@@ -927,7 +927,7 @@ export function HackathonRegistrations() {
                         className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                       />
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="cell-title px-6 py-4">
                       {group.kind === 'team' ? (
                         <div>
                           {/* Team header — name + member count */}
@@ -983,16 +983,16 @@ export function HackathonRegistrations() {
                         </div>
                       )}
                     </td>
-                    <td className="px-6 py-4">
+                    <td data-label="النوع" className="px-6 py-4">
                       <span className="text-sm text-gray-700">{primary.type}</span>
                     </td>
-                    <td className="px-6 py-4">
+                    <td data-label="المسار" className="px-6 py-4">
                       <span className="text-sm text-gray-700">{primary.track}</span>
                     </td>
-                    <td className="px-6 py-4">
+                    <td data-label="تاريخ التسجيل" className="px-6 py-4">
                       <span className="text-sm text-gray-500">{primary.registrationDate}</span>
                     </td>
-                    <td className="px-6 py-4">
+                    <td data-label="الحالة" className="px-6 py-4">
                       <div className="flex items-center gap-2">
                         <span className={`px-3 py-1 rounded-lg text-xs border ${getStatusBadge(status)}`} style={{ fontWeight: 600 }}>
                           {status}
@@ -1004,7 +1004,7 @@ export function HackathonRegistrations() {
                         )}
                       </div>
                     </td>
-                    <td className="px-6 py-4">
+                    <td data-label="الإجراءات" className="px-6 py-4">
                       <div className="flex items-center gap-1">
                         {status === 'قيد الانتظار' && (
                           <>
@@ -1281,20 +1281,20 @@ export function HackathonRegistrations() {
               <X className="w-5 h-5 text-gray-600" />
             </button>
 
-            <div className="flex items-center gap-4 mb-6">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 mb-6 pl-8 sm:pl-0">
               {selectedRegistration.avatar ? (
                 <img
                   src={selectedRegistration.avatar}
                   alt={selectedRegistration.name}
-                  className="w-16 h-16 rounded-full object-cover"
+                  className="w-12 h-12 sm:w-16 sm:h-16 flex-shrink-0 rounded-full object-cover"
                 />
               ) : (
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#e35654] to-[#cc4a48] text-white flex items-center justify-center text-lg" style={{ fontWeight: 700 }}>
+                <div className="w-12 h-12 sm:w-16 sm:h-16 flex-shrink-0 rounded-full bg-gradient-to-br from-[#e35654] to-[#cc4a48] text-white flex items-center justify-center text-lg" style={{ fontWeight: 700 }}>
                   {getInitials(selectedRegistration.name)}
                 </div>
               )}
-              <div className="flex-1">
-                <h2 className="text-xl text-gray-900 mb-1" style={{ fontWeight: 700 }}>
+              <div className="flex-1 min-w-0">
+                <h2 className="text-lg sm:text-xl text-gray-900 mb-1" style={{ fontWeight: 700 }}>
                   {selectedRegistration.name}
                 </h2>
                 <p className="text-sm text-gray-500">{selectedRegistration.email}</p>

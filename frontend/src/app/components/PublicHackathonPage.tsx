@@ -18,6 +18,7 @@ import {
 import { toast } from 'sonner';
 import { BannerPattern } from './BannerPatterns';
 import { LogoPattern } from './LogoPatterns';
+import { MumkinLogo } from './MumkinLogo';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -205,12 +206,7 @@ export function PublicHackathonPage() {
       <header className="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2 group flex-shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-[#e35654] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-xl text-gray-900" style={{ fontWeight: 700 }}>
-              مُمكّن
-            </span>
+            <MumkinLogo />
           </Link>
 
           {/* Section nav */}
@@ -790,12 +786,7 @@ export function PublicHackathonPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-[#e35654] flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-white" />
-              </div>
-              <span className="text-gray-700" style={{ fontWeight: 600 }}>
-                مُمكّن
-              </span>
+              <MumkinLogo className="h-12" />
             </Link>
             <p className="text-gray-400 text-sm">
               © 2026 مُمكّن — منصة الهاكاثونات الرقمية. جميع الحقوق محفوظة.

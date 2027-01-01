@@ -777,11 +777,11 @@ export function HackathonSponsors() {
       {/* Header */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div className="flex items-center gap-3 min-w-0 w-full md:w-auto md:flex-1">
               <Link
                 to={`/admin/hackathon/${id}`}
-                className="w-9 h-9 rounded-xl flex items-center justify-center bg-gray-50 text-gray-600 hover:bg-gray-100 transition-all"
+                className="w-9 h-9 flex-shrink-0 rounded-xl flex items-center justify-center bg-gray-50 text-gray-600 hover:bg-gray-100 transition-all"
               >
                 <ArrowRight className="w-5 h-5" />
               </Link>
@@ -797,7 +797,7 @@ export function HackathonSponsors() {
             <button
               onClick={handleAddPackage}
               disabled={savingPackages}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#e35654] text-white text-sm hover:bg-[#cc4a48] transition-all shadow-lg shadow-[#e35654]/30 disabled:opacity-50"
+              className="w-full md:w-auto flex-shrink-0 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#e35654] text-white text-sm hover:bg-[#cc4a48] transition-all shadow-lg shadow-[#e35654]/30 disabled:opacity-50"
               style={{ fontWeight: 600 }}
             >
               <Plus className="w-4 h-4" />
@@ -809,7 +809,7 @@ export function HackathonSponsors() {
           <div className="flex items-center gap-2 bg-gray-50 rounded-2xl p-1.5">
             <button
               onClick={() => setMainTab('requests')}
-              className={`flex-1 px-4 py-2.5 rounded-xl text-sm transition-all ${
+              className={`flex-1 px-1 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all ${
                 mainTab === 'requests'
                   ? 'bg-white text-gray-900 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
@@ -820,7 +820,7 @@ export function HackathonSponsors() {
             </button>
             <button
               onClick={() => setMainTab('negotiations')}
-              className={`flex-1 px-4 py-2.5 rounded-xl text-sm transition-all ${
+              className={`flex-1 px-1 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all ${
                 mainTab === 'negotiations'
                   ? 'bg-white text-gray-900 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
@@ -831,7 +831,7 @@ export function HackathonSponsors() {
             </button>
             <button
               onClick={() => setMainTab('contracts')}
-              className={`flex-1 px-4 py-2.5 rounded-xl text-sm transition-all ${
+              className={`flex-1 px-1 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all ${
                 mainTab === 'contracts'
                   ? 'bg-white text-gray-900 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
@@ -846,9 +846,9 @@ export function HackathonSponsors() {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
         {mainTab === 'requests' ? (
-          <div className="flex gap-6">
+          <div className="flex flex-col lg:flex-row gap-6">
             {/* Main Content - Requests */}
-            <div className="flex-1">
+            <div className="flex-1 min-w-0 lg:min-w-[auto]">
               {/* Stats — 4 cards with a light hover only (no filtering, no click). */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 {([
@@ -861,7 +861,7 @@ export function HackathonSponsors() {
                   return (
                     <div
                       key={i}
-                      className="group bg-white rounded-2xl border border-gray-100 p-5 transition-all hover:-translate-y-0.5 hover:shadow-md hover:border-gray-200"
+                      className="group bg-white rounded-2xl border border-gray-100 p-4 sm:p-5 transition-all hover:-translate-y-0.5 hover:shadow-md hover:border-gray-200"
                     >
                       <div className="flex items-center gap-3 mb-2">
                         <div className={`w-10 h-10 rounded-xl ${card.bg} flex items-center justify-center transition-transform group-hover:scale-110`}>
@@ -879,8 +879,8 @@ export function HackathonSponsors() {
 
               {/* Filters */}
               <div className="bg-white rounded-2xl border border-gray-100 p-4 mb-6">
-                <div className="flex items-center gap-3">
-                  <div className="flex-1 relative">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
+                  <div className="w-full sm:w-auto sm:flex-1 relative">
                     <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                     <input
                       type="text"
@@ -894,7 +894,7 @@ export function HackathonSponsors() {
                   <select
                     value={packageFilter}
                     onChange={(e) => setPackageFilter(e.target.value)}
-                    className="px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                   >
                     <option value="all">جميع الباقات</option>
                     <option value="ماسي">ماسي</option>
@@ -906,7 +906,7 @@ export function HackathonSponsors() {
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                   >
                     <option value="all">جميع الحالات</option>
                     <option value="pending">قيد المراجعة</option>
@@ -925,7 +925,7 @@ export function HackathonSponsors() {
                   </h3>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full">
+                  <table className="stack-table w-full">
                     <thead>
                       <tr className="bg-gray-50 border-b border-gray-100">
                         <th className="text-right px-6 py-3 text-xs text-gray-500" style={{ fontWeight: 600 }}>
@@ -948,7 +948,7 @@ export function HackathonSponsors() {
                     <tbody>
                       {filteredRequests.map((request) => (
                         <tr key={request.id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
-                          <td className="px-6 py-4">
+                          <td className="cell-title px-6 py-4">
                             <div className="flex items-center gap-3">
                               {/* Real avatar: show the image if available, otherwise show
                                   the first two letters of the company name on a fixed colored background. */}
@@ -971,7 +971,7 @@ export function HackathonSponsors() {
                               </p>
                             </div>
                           </td>
-                          <td className="px-6 py-4">
+                          <td data-label="الباقة" className="px-6 py-4">
                             <span className={`inline-flex items-center px-3 py-1 rounded-lg text-xs ${
                               request.package === 'ماسي' ? 'bg-cyan-100 text-cyan-700' :
                               request.package === 'بلاتيني' ? 'bg-purple-100 text-purple-700' :
@@ -981,7 +981,7 @@ export function HackathonSponsors() {
                               {request.package}
                             </span>
                           </td>
-                          <td className="px-6 py-4">
+                          <td data-label="نوع الرعاية" className="px-6 py-4">
                             <span className={`inline-flex items-center px-3 py-1 rounded-lg text-xs ${
                               request.sponsorshipType === 'financial' ? 'bg-blue-100 text-blue-700' :
                               request.sponsorshipType === 'hospitality' ? 'bg-pink-100 text-pink-700' :
@@ -993,8 +993,8 @@ export function HackathonSponsors() {
                               {request.sponsorshipType}
                             </span>
                           </td>
-                          <td className="px-6 py-4">{getStatusBadge(request.status)}</td>
-                          <td className="px-6 py-4">
+                          <td data-label="الحالة" className="px-6 py-4">{getStatusBadge(request.status)}</td>
+                          <td data-label="الإجراءات" className="px-6 py-4">
                             <div className="flex items-center gap-2">
                               {request.status === 'pending' ? (
                                 <button
@@ -1029,7 +1029,7 @@ export function HackathonSponsors() {
             </div>
 
             {/* Sidebar - Package List */}
-            <div className="w-96">
+            <div className="w-full lg:w-96">
               <div className="bg-white rounded-2xl border border-gray-100 p-5">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-base text-gray-900" style={{ fontWeight: 700 }}>
@@ -1141,7 +1141,7 @@ export function HackathonSponsors() {
           // placeholder temporarily until we build contract creation + signing in the next phase.
           <div className="flex bg-white rounded-2xl border border-gray-100 overflow-hidden" style={{ height: 'calc(100vh - 320px)', minHeight: '600px' }}>
             {/* Conversations Sidebar */}
-            <div className="w-72 flex-shrink-0 bg-white border-l border-gray-100 flex flex-col">
+            <div className={`w-full md:w-72 flex-shrink-0 bg-white border-l border-gray-100 flex-col ${selectedRequest ? "hidden md:flex" : "flex"}`}>
               <div className="px-4 py-3 border-b border-gray-100">
                 <div className="relative">
                   <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -1204,7 +1204,7 @@ export function HackathonSponsors() {
             </div>
 
             {/* Chat Window */}
-            <div className="flex-1 flex flex-col min-w-0">
+            <div className={`flex-1 flex-col min-w-0 ${selectedRequest ? "flex" : "hidden md:flex"}`}>
               {!selectedRequest ? (
                 <div className="flex-1 flex items-center justify-center text-gray-500 text-sm px-6 text-center">
                   اختر محادثة من القائمة لعرض التفاصيل والمتابعة
@@ -1214,6 +1214,13 @@ export function HackathonSponsors() {
                   {/* Chat Header */}
                   <div className="bg-white border-b border-gray-100 px-5 py-3.5 flex items-center justify-between flex-shrink-0">
                     <div className="flex items-center gap-3">
+                      <button
+                        onClick={() => setSelectedRequest(null)}
+                        aria-label="العودة للمحادثات"
+                        className="md:hidden w-9 h-9 rounded-xl flex items-center justify-center bg-gray-50 text-gray-600 flex-shrink-0"
+                      >
+                        <ArrowRight className="w-5 h-5" />
+                      </button>
                       <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-white text-sm ${getAvatarColor(selectedRequest.companyName)}`} style={{ fontWeight: 700 }}>
                         {getInitials(selectedRequest.companyName)}
                       </div>
@@ -1828,11 +1835,11 @@ export function HackathonSponsors() {
                 </div>
                 <div className="divide-y divide-gray-100">
                   {signedContracts.map((c) => (
-                    <div key={c.id} className="px-6 py-4 flex items-center gap-4">
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-white ${getAvatarColor(c.companyName)}`} style={{ fontWeight: 700 }}>
+                    <div key={c.id} className="px-4 sm:px-6 py-4 flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4">
+                      <div className={`w-12 h-12 flex-shrink-0 rounded-xl flex items-center justify-center text-white ${getAvatarColor(c.companyName)}`} style={{ fontWeight: 700 }}>
                         {getInitials(c.companyName)}
                       </div>
-                      <div className="flex-1 min-w-0">
+                      <div className="flex-1 min-w-[9rem]">
                         <p className="text-sm text-gray-900" style={{ fontWeight: 700 }}>
                           {c.companyName}
                         </p>
@@ -1848,7 +1855,7 @@ export function HackathonSponsors() {
                       </span>
                       <button
                         onClick={() => setViewingContractId(c.id)}
-                        className="px-3 py-1.5 rounded-lg bg-gray-50 text-gray-700 text-xs hover:bg-gray-100 transition-colors inline-flex items-center gap-1"
+                        className="w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 rounded-lg bg-gray-50 text-gray-700 text-xs hover:bg-gray-100 transition-colors inline-flex items-center gap-1"
                         style={{ fontWeight: 600 }}
                       >
                         <FileText className="w-3.5 h-3.5" /> عرض العقد

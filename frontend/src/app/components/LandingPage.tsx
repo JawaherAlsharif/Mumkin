@@ -1,25 +1,21 @@
+import { useState } from "react";
 import { useNavigate } from "react-router";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
   Sparkles,
-  Trophy,
   Handshake,
   Users,
   Star,
-  ChevronLeft,
   CheckCircle,
   Target,
   Heart,
-  Zap,
   LayoutDashboard,
-  Megaphone,
-  FileCheck,
-  Layers,
-  Globe,
-  Shield,
-  UserCheck,
 } from "lucide-react";
+import { LandingHero } from "./LandingHero";
+import { LANDING_ROLES, LandingRoles } from "./LandingRoles";
+import { SwipeCards } from "./SwipeCards";
+import "../../styles/landing.css";
  
 const TESTIMONIAL_1 = "https://images.unsplash.com/photo-1662686439618-12cfd337c067?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzYXVkaSUyMHdvbWFuJTIwcHJvZmVzc2lvbmFsJTIwdGVjaG5vbG9neXxlbnwxfHx8fDE3NzMwNTU1NjV8MA&ixlib=rb-4.1.0&q=80&w=1080";
 const TESTIMONIAL_2 = "https://images.unsplash.com/photo-1756412066323-a336d2becc10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzYXVkaSUyMG1hbiUyMHByb2Zlc3Npb25hbCUyMGRldmVsb3BlcnxlbnwxfHx8fDE3NzMwNTU1NjV8MA&ixlib=rb-4.1.0&q=80&w=1080";
@@ -46,210 +42,32 @@ const testimonials = [
   },
 ];
  
+const ABOUT_TABS = [
+  { label: "لمحة", color: "#d14543" },
+  { label: "رؤيتنا", color: "#2563eb" },
+  { label: "رسالتنا", color: "#8b2be2" },
+];
+
 export function LandingPage() {
   const navigate = useNavigate();
+  const [aboutTab, setAboutTab] = useState(0);
+  const [roleColor, setRoleColor] = useState(LANDING_ROLES[0].color);
  
   return (
-    <div dir="rtl" className="bg-white">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-20 pb-32 lg:pt-28 lg:pb-40">
-        {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-bl from-rose-50 via-rose-100 to-fuchsia-50 opacity-60" />
-        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-white/80" />
-        
-        {/* Blob Shapes */}
-        <div className="absolute top-20 left-1/4 w-96 h-96 bg-[#e35654]/20 rounded-full blur-3xl" />
-        <div className="absolute bottom-40 right-1/3 w-80 h-80 bg-orange-200/30 rounded-full blur-3xl" />
- 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <h1 className="text-5xl lg:text-6xl text-gray-900 mb-6 leading-tight" style={{ fontWeight: 800 }}>
-                مُمكّن
-                <br />
-                <span className="text-[#e35654]">نبتكر لِنُمَكِّن</span>
-              </h1>
- 
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                منصة تدعم الابتكار عبر إدارة الهاكاثونات بطريقة مرنة وقابلة للتخصيص
-              </p>
- 
-              <div className="flex flex-wrap items-center gap-4">
-                <button
-                  onClick={() => navigate("/auth")}
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#e35654] text-white hover:bg-[#cc4a48] shadow-lg shadow-[#e35654]/30 transition-all"
-                  style={{ fontWeight: 600 }}
-                >
-                  ابدأ الآن
-                </button>
-              </div>
-            </motion.div>
- 
-            {/* Right Content - Floating Cards */}
-            <motion.div 
-              className="relative h-[600px] hidden lg:block"
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              {/* Card 1 - Top Right */}
-              <div 
-                className="absolute top-0 right-0 w-72 bg-white rounded-2xl shadow-2xl p-5 border border-gray-100"
-                style={{ 
-                  transform: "rotate(8deg)",
-                  animation: "float 6s ease-in-out infinite"
-                }}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-sm text-gray-900" style={{ fontWeight: 700 }}>هاكاثون NEOM 2025</h3>
-                  <Heart className="w-5 h-5 text-gray-300" />
-                </div>
-                <p className="text-xs text-gray-500 mb-4">
-                  تحدي تقني شامل يهدف إلى ابتكار حلول مستدامة للمدن الذكية
-                </p>
-                <div className="flex items-center gap-2 mb-3">
-                  <Users className="w-4 h-4 text-[#e35654]" />
-                  <span className="text-xs text-gray-600">340 مشارك</span>
-                </div>
-                <div className="flex gap-2">
-                  <span className="px-2 py-1 rounded-lg bg-green-100 text-green-700 text-xs" style={{ fontWeight: 600 }}>مفتوح</span>
-                  <span className="px-2 py-1 rounded-lg bg-blue-100 text-blue-700 text-xs" style={{ fontWeight: 600 }}>عن بُعد</span>
-                </div>
-              </div>
- 
-              {/* Card 2 - Middle Left */}
-              <div 
-                className="absolute top-32 left-0 w-64 bg-[#e35654] rounded-2xl shadow-2xl p-5 text-white"
-                style={{ 
-                  transform: "rotate(-6deg)",
-                  animation: "float 7s ease-in-out infinite 1s"
-                }}
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
-                    <Sparkles className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-sm" style={{ fontWeight: 700 }}>Smart Matching</p>
-                    <p className="text-xs text-white/80">فريقك المثالي</p>
-                  </div>
-                </div>
-                <div className="bg-white/10 rounded-lg p-3 backdrop-blur-sm">
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="w-6 h-6 rounded-full bg-white/30" />
-                    <div className="flex-1">
-                      <div className="h-2 bg-white/40 rounded-full w-3/4 mb-1" />
-                      <div className="h-2 bg-white/30 rounded-full w-1/2" />
-                    </div>
-                  </div>
-                  <div className="text-xs text-white/70">تطابق 95%</div>
-                </div>
-              </div>
- 
-              {/* Card 3 - Bottom Right */}
-              <div 
-                className="absolute bottom-24 right-12 w-56 bg-white rounded-2xl shadow-xl p-4 border border-gray-100"
-                style={{ 
-                  transform: "rotate(4deg)",
-                  animation: "float 8s ease-in-out infinite 2s"
-                }}
-              >
-                <div className="mb-3">
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
-                      <CheckCircle className="w-4 h-4 text-green-600" />
-                    </div>
-                    <span className="text-xs text-gray-900" style={{ fontWeight: 600 }}>مشروع مُسلَّم</span>
-                  </div>
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <div className="w-1 h-1 rounded-full bg-green-500" />
-                      <span className="text-xs text-gray-500">الكود المصدري</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-1 h-1 rounded-full bg-green-500" />
-                      <span className="text-xs text-gray-500">العرض التقديمي</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-1 h-1 rounded-full bg-green-500" />
-                      <span className="text-xs text-gray-500">فيديو توضيحي</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
- 
-              {/* Small Floating Elements */}
-              <div 
-                className="absolute top-40 right-64 w-12 h-12 rounded-xl bg-blue-500 shadow-lg flex items-center justify-center"
-                style={{ animation: "float 5s ease-in-out infinite 3s" }}
-              >
-                <Trophy className="w-6 h-6 text-white" />
-              </div>
- 
-              <div 
-                className="absolute bottom-32 left-48 w-10 h-10 rounded-full bg-orange-400 shadow-lg"
-                style={{ animation: "float 6s ease-in-out infinite 1.5s" }}
-              />
- 
-              {/* Why Participate Card */}
-              <div
-                className="absolute bottom-0 left-0 w-60 bg-[#e35654] rounded-2xl shadow-2xl p-4 text-white"
-                style={{
-                  transform: "rotate(-3deg)",
-                  animation: "float 9s ease-in-out infinite 0.5s"
-                }}
-              >
-                <h3 className="mb-2.5 flex items-center gap-1.5 text-sm" style={{ fontWeight: 700 }}>
-                  🚀 لماذا تشارك؟
-                </h3>
-                <ul className="space-y-1.5 text-xs text-white/80">
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle className="w-3 h-3 flex-shrink-0 text-white" />
-                    جوائز تصل لـ 120,000 ر.س
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <CheckCircle className="w-3 h-3 flex-shrink-0 text-white" />
-                    تواصل مع 350+ مشارك متميز
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <UserCheck className="w-3 h-3 flex-shrink-0 text-white" />
-                    شهادة مشاركة رسمية
-                  </li>
-                  <li className="flex items-center gap-1.5">
-                    <Sparkles className="w-3 h-3 flex-shrink-0 text-white" />
-                    فرص توظيف وشراكات مع الرعاة
-                  </li>
-                </ul>
-              </div>
-            </motion.div>
-          </div>
-        </div>
- 
-        {/* CSS Animations */}
-        <style>{`
-          @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(var(--rotate, 0deg)); }
-            50% { transform: translateY(-25px) rotate(var(--rotate, 0deg)); }
-          }
-        `}</style>
-      </section>
+    <div dir="rtl" className="bg-white overflow-x-clip">
+      <LandingHero onStart={() => navigate("/auth")} />
  
       {/* Why Choose Us Section */}
-      <section className="py-20 bg-gradient-to-br from-rose-50/50 via-white to-fuchsia-50/30">
+      <section className="lp-why py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="lp-title text-center mb-16">
             <h2 className="text-4xl lg:text-5xl text-gray-900 mb-4" style={{ fontWeight: 700 }}>
               لماذا مُمكّن؟
             </h2>
           </div>
  
           {/* Feature Grid */}
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto items-start">
+          <SwipeCards className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto items-start" swipeOn="phone">
             {/* Card 1 - Unified Platform */}
             <motion.div 
               className="relative group h-full"
@@ -621,16 +439,16 @@ export function LandingPage() {
                 </p>
               </div>
             </motion.div>
-          </div>
+          </SwipeCards>
         </div>
       </section>
  
       {/* About, Vision & Mission Timeline */}
-      <section id="about-section" className="py-24 bg-gradient-to-br from-purple-50/30 via-blue-50/20 to-white">
+      <section id="about-section" className="lp-about py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Title */}
           <motion.div 
-            className="text-center mb-16"
+            className="lp-title text-center mb-16"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -641,6 +459,22 @@ export function LandingPage() {
             </h2>
           </motion.div>
  
+          {/* Phones show one item at a time */}
+          <div className="lp-about-tabs" role="tablist" aria-label="عن مُمكّن">
+            {ABOUT_TABS.map((tab, i) => (
+              <button
+                key={tab.label}
+                role="tab"
+                aria-selected={i === aboutTab}
+                onClick={() => setAboutTab(i)}
+                style={{ "--c": tab.color } as React.CSSProperties}
+              >
+                <i>{i + 1}</i>
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
           {/* Zigzag Timeline */}
           <div className="relative max-w-5xl mx-auto">
             {/* Connecting Dashed Line */}
@@ -651,10 +485,10 @@ export function LandingPage() {
               <line x1="25%" y1="62%" x2="75%" y2="88%" stroke="#c084fc" strokeWidth="2" strokeDasharray="8 6" opacity="0.4" />
             </svg>
  
-            <div className="relative space-y-20" style={{ zIndex: 2 }}>
+            <div className="lp-about-items relative space-y-20" style={{ zIndex: 2 }}>
               {/* Item 1 - About (Right Side) */}
               <motion.div 
-                className="grid lg:grid-cols-2 gap-12 items-center"
+                className={`grid lg:grid-cols-2 gap-12 items-center ${aboutTab === 0 ? "is-on" : ""}`}
                 initial={{ opacity: 0, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -662,7 +496,7 @@ export function LandingPage() {
               >
                 {/* Text - Right */}
                 <div className="lg:order-2 text-right">
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#e35654]/10 text-[#e35654] mb-4" style={{ fontWeight: 600 }}>
+                  <div className="lp-about-pill inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#e35654]/10 text-[#e35654] mb-4" style={{ fontWeight: 600 }}>
                     <div className="w-8 h-8 rounded-full bg-[#e35654] flex items-center justify-center text-white text-sm" style={{ fontWeight: 700 }}>1</div>
                     <span>لمحة عن مُمكّن</span>
                   </div>
@@ -732,7 +566,7 @@ export function LandingPage() {
  
               {/* Item 2 - Vision (Left Side) */}
               <motion.div 
-                className="grid lg:grid-cols-2 gap-12 items-center"
+                className={`grid lg:grid-cols-2 gap-12 items-center ${aboutTab === 1 ? "is-on" : ""}`}
                 initial={{ opacity: 0, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -740,7 +574,7 @@ export function LandingPage() {
               >
                 {/* Text - Left */}
                 <div className="text-right">
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 text-blue-600 mb-4" style={{ fontWeight: 600 }}>
+                  <div className="lp-about-pill inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 text-blue-600 mb-4" style={{ fontWeight: 600 }}>
                     <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm" style={{ fontWeight: 700 }}>2</div>
                     <span>رؤيتنا</span>
                   </div>
@@ -794,7 +628,7 @@ export function LandingPage() {
  
               {/* Item 3 - Mission (Right Side) */}
               <motion.div 
-                className="grid lg:grid-cols-2 gap-12 items-center"
+                className={`grid lg:grid-cols-2 gap-12 items-center ${aboutTab === 2 ? "is-on" : ""}`}
                 initial={{ opacity: 0, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
@@ -802,7 +636,7 @@ export function LandingPage() {
               >
                 {/* Text - Right */}
                 <div className="lg:order-2 text-right">
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 text-purple-600 mb-4" style={{ fontWeight: 600 }}>
+                  <div className="lp-about-pill inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 text-purple-600 mb-4" style={{ fontWeight: 600 }}>
                     <div className="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-white text-sm" style={{ fontWeight: 700 }}>3</div>
                     <span>رسالتنا</span>
                   </div>
@@ -894,7 +728,11 @@ export function LandingPage() {
       </section>
  
       {/* Services Overview */}
-      <section id="services" className="py-20 bg-white">
+      <section
+        id="services"
+        className="lp-services py-20"
+        style={{ "--role-color": roleColor } as React.CSSProperties}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             className="text-center mb-16"
@@ -911,95 +749,12 @@ export function LandingPage() {
             </p>
           </motion.div>
  
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "المنظمون",
-                subtitle: "صمّم، وأدر، وأطلق هاكاثونك",
-                icon: LayoutDashboard,
-                color: "#e35654",
-                features: [
-                  "تخصيص كامل للهاكاثون",
-                  "لوحة تحكم موحدة للإدارة",
-                  "نظام منظم للتقييم",
-                ],
-                link: "/auth",
-              },
-              {
-                title: "الرعاة",
-                subtitle: "اكتش فرص دعم الابتكار",
-                icon: Handshake,
-                color: "#f59e0b",
-                features: [
-                  "اكتشاف الهاكاثونات المفتوحة",
-                  "عرض باقات الرعاية بوضوح",
-                  "عقود رعاية رقمية موثقة",
-                ],
-                link: "/auth",
-              },
-              {
-                title: "المشاركون",
-                subtitle: "اكتشف وسجّل، وابتكر",
-                icon: Users,
-                color: "#10b981",
-                features: [
-                  "ملف شخصي موحد",
-                  "تكوين فرق بالذكاء الاصطناعي",
-                  "مساحة عمل تعاونية",
-                ],
-                link: "/auth",
-              },
-            ].map((service, i) => (
-              <motion.div
-                key={i}
-                className="bg-white border-2 border-gray-100 rounded-2xl p-8 hover:border-gray-200 hover:shadow-xl transition-all duration-300 group"
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-              >
-                <div 
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
-                  style={{ backgroundColor: `${service.color}20` }}
-                >
-                  <service.icon className="w-7 h-7" style={{ color: service.color }} />
-                </div>
-                
-                <h3 className="text-2xl text-gray-900 mb-2" style={{ fontWeight: 700 }}>
-                  {service.title}
-                </h3>
-                <p className="text-gray-500 mb-6">{service.subtitle}</p>
-                
-                <ul className="space-y-3 mb-8">
-                  {service.features.map((feature, j) => (
-                    <li key={j} className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: service.color }} />
-                      <span className="text-sm text-gray-600">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                
-                <button
-                  onClick={() => navigate(service.link)}
-                  className="w-full py-3 rounded-xl border-2 transition-all group-hover:text-white"
-                  style={{
-                    borderColor: service.color,
-                    color: service.color,
-                    backgroundColor: 'transparent',
-                  }}
-                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = service.color}
-                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
-                >
-                  <span style={{ fontWeight: 600 }}>المزيد من التفاصيل</span>
-                </button>
-              </motion.div>
-            ))}
-          </div>
+          <LandingRoles onColorChange={setRoleColor} onDetails={() => navigate("/auth")} />
         </div>
       </section>
  
       {/* Testimonials */}
-      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section className="lp-reviews py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             className="text-center mb-12"
@@ -1014,7 +769,7 @@ export function LandingPage() {
             <p className="text-gray-500">ماذا يقولون عن مُمكّن؟</p>
           </motion.div>
  
-          <div className="grid md:grid-cols-3 gap-8">
+          <SwipeCards className="grid md:grid-cols-3 gap-8" swipeOn="tablet" auto>
             {testimonials.map((t, i) => (
               <motion.div
                 key={i}
@@ -1055,15 +810,15 @@ export function LandingPage() {
                 </div>
               </motion.div>
             ))}
-          </div>
+          </SwipeCards>
         </div>
       </section>
  
       {/* CTA Section */}
-      <section id="contact" className="py-24 bg-white">
+      <section id="contact" className="lp-cta py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#e35654] via-[#d94745] to-[#cc4a48] p-16 text-white shadow-2xl text-center"
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#e35654] via-[#d94745] to-[#cc4a48] lp-cta-box text-white shadow-2xl text-center"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -1079,7 +834,7 @@ export function LandingPage() {
                 انضم إلى مجتمع الابتكار اليوم
               </h2>
               <p className="text-white/90 text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
-                أكثر من 12,000 مبتكر يستخدمون مُمكّن لتحقيق أفكارهم وتحويلها إلى مشاريع حقيقية.
+                حقّق فكرتك وحوّلها إلى مشروع حقيقي مع مُمكّن.
               </p>
               <button
                 onClick={() => navigate("/auth")}

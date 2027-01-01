@@ -5,7 +5,6 @@ import {
   LayoutDashboard,
   Handshake,
   Users,
-  Sparkles,
   Eye,
   EyeOff,
   ArrowLeft,
@@ -15,6 +14,7 @@ import {
   Upload,
 } from "lucide-react";
 import { apiPost, ApiError } from "../../lib/api";
+import { MumkinLogo } from "./MumkinLogo";
 
 const roles = [
   {
@@ -205,9 +205,7 @@ export function AuthPage() {
         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
           {/* Header */}
           <div className="bg-[#e35654] px-8 py-8 text-white text-center">
-            <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mx-auto mb-4">
-              <Sparkles className="w-6 h-6 text-white" />
-            </div>
+            <MumkinLogo white className="h-20 mx-auto mb-3" />
             <h1 className="text-2xl mb-1" style={{ fontWeight: 700 }}>
               {isLogin ? "أهلًا بعودتك 👋" : "انضم إلى مُمكّن"}
             </h1>
