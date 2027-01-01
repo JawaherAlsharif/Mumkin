@@ -102,10 +102,20 @@ async function restoreLargeBody(req: IncomingMessage): Promise<IncomingMessage> 
   return full;
 }
 
+// The organizer's notifications page has no style for "submission" and
+// crashes on it, so it is shown as a general notification
+function knownTypes(body: any): void {
+  for (const item of body?.items || []) {
+    if (item.type === 'submission') item.type = 'system';
+  }
+}
+
 // Stores the uploaded file before the backend answers
 function wrapResponse(req: IncomingMessage, res: ServerResponse): void {
+  const route = (req.url || '').split('?')[0];
   function json(body: unknown) {
     rememberSignIn(res, (body as { token?: unknown } | null)?.token);
+    if (route === '/organizers/notifications') knownTypes(body);
     const file = (req as any).file;
     const finish = () => {
       const text = JSON.stringify(body);
