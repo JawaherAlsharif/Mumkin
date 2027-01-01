@@ -68,3 +68,11 @@ nodemailer.createTransport = (...args: unknown[]) => {
   };
   return transport;
 };
+
+// Uploads: read Arabic file names correctly
+const multerPath = require.resolve('../backend/node_modules/multer');
+const multer = require(multerPath);
+require.cache[multerPath]!.exports = Object.assign(
+  (options: object = {}) => multer({ ...options, defParamCharset: 'utf8' }),
+  multer,
+);
