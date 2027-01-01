@@ -26,6 +26,19 @@ process.chdir(workDir);
 const mysql = require('../backend/node_modules/mysql2/promise');
 const nodemailer = require('../backend/node_modules/nodemailer');
 
+// TiDB cannot read the outer table from a MAX() inside ORDER BY, which the
+// sponsor's conversations list uses. Same order, written in a way it accepts.
+function forTiDB(sql: unknown): unknown {
+  if (typeof sql !== 'string') return sql;
+  const order = sql.search(/ORDER BY COALESCE\(\(SELECT MAX\(m\.SAM_CreatedAt\)/);
+  if (order === -1) return sql;
+  return `SELECT * FROM (${sql.slice(0, order)}) c ORDER BY COALESCE(c.lastMessageAt, c.appliedAt) DESC`;
+}
+
+// MySQL's defaults without ONLY_FULL_GROUP_BY
+const SQL_MODE =
+  'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
+
 // Database: TLS and Riyadh time
 const createPool = mysql.createPool;
 mysql.createPool = (options: object) => {
@@ -37,11 +50,15 @@ mysql.createPool = (options: object) => {
     idleTimeout: 20000,
     enableKeepAlive: true,
   });
-  pool.pool.on('connection', (conn: any) => conn.query("SET time_zone = '+03:00'"));
+  pool.pool.on('connection', (conn: any) => {
+    conn.query("SET time_zone = '+03:00'");
+    // TiDB rejects some GROUP BY queries that MySQL accepts
+    conn.query(`SET sql_mode = '${SQL_MODE}'`, (err: unknown) => err && console.error('sql_mode:', err));
+  });
 
   for (const name of ['query', 'execute']) {
     const original = pool[name].bind(pool);
-    pool[name] = (...args: unknown[]) => track(original(...args));
+    pool[name] = (sql: unknown, ...args: unknown[]) => track(original(forTiDB(sql), ...args));
   }
   const getConnection = pool.getConnection.bind(pool);
   pool.getConnection = async () => {
