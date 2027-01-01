@@ -2,7 +2,7 @@
 
 <img src="docs/banner-ar.webp" alt="ممكّن: واجهات المنظم والمشارك والراعي والمحكّم" width="100%">
 
-**🔗 جرّب الموقع: [mumkin-chi.vercel.app](https://mumkin-chi.vercel.app/Prototype/)**
+**🔗 جرّب الموقع: [mumkin-platform.vercel.app](https://mumkin-platform.vercel.app/Prototype/)**
 
 جواهر الشريف · ربى كعبي · جوري المطيري · ريفال السلمي
 

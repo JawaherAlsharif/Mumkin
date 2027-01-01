@@ -2,7 +2,7 @@
 
 <img src="docs/banner-en.webp" alt="Mumkin: the organizer, participant, sponsor and evaluator screens" width="100%">
 
-**🔗 Live demo: [mumkin-chi.vercel.app](https://mumkin-chi.vercel.app/Prototype/)**
+**🔗 Live demo: [mumkin-platform.vercel.app](https://mumkin-platform.vercel.app/Prototype/)**
 
 Jawaher Alsharif · Ruba Kaabi · Jouri Almutairi · Refal Alsolami
 
