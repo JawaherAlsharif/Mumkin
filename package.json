@@ -1,0 +1,20 @@
+{
+  "name": "mumkin-deploy",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "deploy:build": "node deploy/build.mjs",
+    "db:migrate": "node deploy/migrate.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0",
+    "@vercel/functions": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}

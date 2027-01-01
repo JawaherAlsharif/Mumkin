@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --include=dev && npm ci --include=dev --prefix backend && npm ci --include=dev --prefix frontend",
+  "buildCommand": "npm run deploy:build",
+  "outputDirectory": "deploy/public",
+  "regions": [
+    "fra1"
+  ],
+  "functions": {
+    "api/index.ts": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/Prototype/",
+      "permanent": false
+    },
+    {
+      "source": "/uploads/(.*)",
+      "destination": "/api/uploads/$1",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/Prototype/(.*)",
+      "destination": "/Prototype/index.html"
+    }
+  ]
+}
