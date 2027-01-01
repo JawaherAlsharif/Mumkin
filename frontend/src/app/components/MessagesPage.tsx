@@ -116,9 +116,9 @@ function formatSidebarTime(iso: string): string {
   const diffDays = Math.floor(diffMs / 86400000);
   if (diffDays === 1) return "أمس";
   if (diffDays < 7) {
-    return then.toLocaleDateString("ar-SA", { weekday: "long" });
+    return then.toLocaleDateString("ar-SA-u-ca-gregory", { weekday: "long" });
   }
-  return then.toLocaleDateString("ar-SA", { day: "2-digit", month: "2-digit" });
+  return then.toLocaleDateString("ar-SA-u-ca-gregory", { day: "2-digit", month: "2-digit" });
 }
 
 function mapConversation(c: ApiConversation, idx: number): DisplayConversation {

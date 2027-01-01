@@ -85,6 +85,8 @@ export function VerifyOTP() {
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         toast.error("الكود غير صحيح أو منتهي");
+      } else if (err instanceof ApiError && err.status === 429) {
+        toast.error(err.message);
       } else {
         toast.error("تعذّر التحقق، حاولي مرة أخرى");
       }
@@ -102,8 +104,9 @@ export function VerifyOTP() {
     try {
       await apiPost("/auth/resend-otp", { role, email });
       toast.success("تم إرسال كود جديد إلى بريدك الإلكتروني");
-    } catch {
-      toast.error("تعذّر إعادة الإرسال، حاولي بعد قليل");
+    } catch (err) {
+      const limited = err instanceof ApiError && err.status === 429;
+      toast.error(limited ? err.message : "تعذّر إعادة الإرسال، حاولي بعد قليل");
     }
   };
  

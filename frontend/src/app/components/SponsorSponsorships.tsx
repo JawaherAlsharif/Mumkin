@@ -57,7 +57,7 @@ const PACKAGE_TYPE_VISUALS: Record<string, { color: string; bg: string }> = {
 function formatLongDate(iso: string | null): string {
   if (!iso) return "—";
   const d = new Date(iso);
-  return d.toLocaleDateString("ar-SA", {
+  return d.toLocaleDateString("ar-SA-u-ca-gregory", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -1168,7 +1168,7 @@ export function SponsorSponsorships() {
                               </p>
                               {contractDetail.signatures.organizerSignedAt && (
                                 <p className="text-gray-400 text-[11px] mt-1">
-                                  {new Date(contractDetail.signatures.organizerSignedAt).toLocaleString("ar-SA")}
+                                  {new Date(contractDetail.signatures.organizerSignedAt).toLocaleString("ar-SA-u-ca-gregory")}
                                 </p>
                               )}
                             </>
@@ -1188,7 +1188,7 @@ export function SponsorSponsorships() {
                               </p>
                               {contractDetail.signatures.sponsorSignedAt && (
                                 <p className="text-gray-400 text-[11px] mt-1">
-                                  {new Date(contractDetail.signatures.sponsorSignedAt).toLocaleString("ar-SA")}
+                                  {new Date(contractDetail.signatures.sponsorSignedAt).toLocaleString("ar-SA-u-ca-gregory")}
                                 </p>
                               )}
                             </>

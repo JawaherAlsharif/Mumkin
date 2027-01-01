@@ -39,6 +39,19 @@ const about = 'تجمع المنظم والراعي والمشارك والمح�
 const image = `https://${domain}/Prototype/share.jpg`;
 fs.copyFileSync(path.join(root, 'deploy/share.jpg'), path.join(out, 'Prototype/share.jpg'));
 
+// Visitor counts (Vercel Web Analytics). Invitation links carry a secret, so
+// only the page is reported: no codes and nothing after ? or #.
+const analytics = `
+    <script>
+      window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.va('beforeSend', function (event) {
+        var page = new URL(event.url);
+        var path = page.pathname.replace(/(invite\\/)[^/]+/, '$1link');
+        return Object.assign({}, event, { url: page.origin + path });
+      });
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>`;
+
 const head = `
     <script src="/Prototype/large-uploads.js"></script>
     <meta name="description" content="${about}" />
@@ -53,7 +66,7 @@ const head = `
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="${image}" />`;
+    <meta name="twitter:image" content="${image}" />${analytics}`;
 
 const page = path.join(out, 'Prototype/index.html');
 const html = fs

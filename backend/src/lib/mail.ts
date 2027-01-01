@@ -211,7 +211,7 @@ interface JudgeAssignmentEmailParams {
 
 function renderJudgeAssignmentEmail(p: JudgeAssignmentEmailParams): string {
   const dateLine = p.evaluationEndDate
-    ? `<tr><td style="padding:6px 0;color:#888;width:140px">الموعد النهائي للتقييم</td><td style="padding:6px 0"><strong>${new Date(p.evaluationEndDate).toLocaleString('ar-SA', { dateStyle: 'long', timeStyle: 'short' })}</strong></td></tr>`
+    ? `<tr><td style="padding:6px 0;color:#888;width:140px">الموعد النهائي للتقييم</td><td style="padding:6px 0"><strong>${new Date(p.evaluationEndDate).toLocaleString('ar-SA-u-ca-gregory', { dateStyle: 'long', timeStyle: 'short' })}</strong></td></tr>`
     : '';
   return `
     <div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;background:#fafaf9;padding:40px;text-align:center">

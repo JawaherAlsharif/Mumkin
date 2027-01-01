@@ -86,7 +86,7 @@ function formatJoinedDate(iso: string | null): string {
   if (!iso) return "—";
   const d = new Date(iso);
   if (isNaN(d.getTime())) return "—";
-  return d.toLocaleDateString("ar-SA", { year: "numeric", month: "long" });
+  return d.toLocaleDateString("ar-SA-u-ca-gregory", { year: "numeric", month: "long" });
 }
 
 async function uploadProfileImage(

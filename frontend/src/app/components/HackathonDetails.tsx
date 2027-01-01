@@ -156,7 +156,7 @@ function formatPrice(value: number | null): string {
 function formatTimelineDate(iso: string | null): string {
   if (!iso) return "—";
   const d = new Date(iso);
-  return d.toLocaleDateString("ar-SA", { day: "numeric", month: "long" });
+  return d.toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "long" });
 }
 
 function buildTimeline(h: ApiHackathon): DisplayTimeline[] {
