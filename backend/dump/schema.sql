@@ -567,6 +567,18 @@ CREATE TABLE `submission` (
   CONSTRAINT `chk_submission_owner` CHECK ((((`T_ID` is not null) and (`PM_ID` is null)) or ((`T_ID` is null) and (`PM_ID` is not null))))
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `auth_code_limit`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `auth_code_limit` (
+  `M_ID` int NOT NULL,
+  `action` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `total` int NOT NULL DEFAULT '0',
+  `started_at` datetime NOT NULL,
+  PRIMARY KEY (`M_ID`,`action`),
+  CONSTRAINT `fk_auth_code_limit_member` FOREIGN KEY (`M_ID`) REFERENCES `member` (`M_ID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;

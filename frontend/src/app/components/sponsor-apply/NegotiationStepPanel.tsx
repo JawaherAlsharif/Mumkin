@@ -98,7 +98,7 @@ function formatLongDate(iso: string | null): string {
   if (!iso) return "—";
   const d = new Date(iso);
   if (isNaN(d.getTime())) return "—";
-  return d.toLocaleDateString("ar-SA", {
+  return d.toLocaleDateString("ar-SA-u-ca-gregory", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -275,7 +275,7 @@ export function NegotiationStepPanel({
             </p>
             {contract?.acceptance.sponsorAcceptedAt && (
               <p className="text-green-700 text-[11px] mt-1">
-                في {new Date(contract.acceptance.sponsorAcceptedAt).toLocaleString("ar-SA")}
+                في {new Date(contract.acceptance.sponsorAcceptedAt).toLocaleString("ar-SA-u-ca-gregory")}
               </p>
             )}
           </div>
@@ -480,7 +480,7 @@ export function NegotiationStepPanel({
                       </p>
                       {contract?.signatures.organizerSignedAt && (
                         <p className="text-gray-400 text-[10px] mt-1">
-                          {new Date(contract.signatures.organizerSignedAt).toLocaleString("ar-SA")}
+                          {new Date(contract.signatures.organizerSignedAt).toLocaleString("ar-SA-u-ca-gregory")}
                         </p>
                       )}
                     </>
@@ -497,7 +497,7 @@ export function NegotiationStepPanel({
                       </p>
                       {contract?.signatures.sponsorSignedAt && (
                         <p className="text-gray-400 text-[10px] mt-1">
-                          {new Date(contract.signatures.sponsorSignedAt).toLocaleString("ar-SA")}
+                          {new Date(contract.signatures.sponsorSignedAt).toLocaleString("ar-SA-u-ca-gregory")}
                         </p>
                       )}
                     </>

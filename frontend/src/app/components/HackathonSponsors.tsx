@@ -295,7 +295,7 @@ function mapApiToRequest(s: ApiSponsorApplication): SponsorRequest {
     amount: priceNum,
     value: displayValue,
     status: deriveUiStatus(s),
-    submittedDate: s.appliedAt ? new Date(s.appliedAt).toLocaleDateString('ar-SA') : '—',
+    submittedDate: s.appliedAt ? new Date(s.appliedAt).toLocaleDateString('ar-SA-u-ca-gregory') : '—',
     negotiationStep: deriveUiStep(s),
     // Coerce via Number() instead of `typeof === 'number'` — when the API
     // returns SA_NegotiationStep as a numeric string (some DB drivers do this
@@ -1414,7 +1414,7 @@ export function HackathonSponsors() {
                               {isEditingTerms
                                 ? 'اكتب الشروط التي اتفقت عليها مع الراعي في المحادثة، ثم أرسلها له للمراجعة.'
                                 : currentContract?.terms.submittedAt
-                                ? `أُرسلت في ${new Date(currentContract.terms.submittedAt).toLocaleString('ar-SA')}`
+                                ? `أُرسلت في ${new Date(currentContract.terms.submittedAt).toLocaleString('ar-SA-u-ca-gregory')}`
                                 : 'لم تُرسل بعد'}
                             </p>
                           </div>
@@ -1514,7 +1514,7 @@ export function HackathonSponsors() {
                                     </p>
                                     {currentContract.acceptance.sponsorAcceptedAt && (
                                       <p className="text-green-700 text-[11px] mt-1">
-                                        في {new Date(currentContract.acceptance.sponsorAcceptedAt).toLocaleString('ar-SA')}
+                                        في {new Date(currentContract.acceptance.sponsorAcceptedAt).toLocaleString('ar-SA-u-ca-gregory')}
                                       </p>
                                     )}
                                     <p className="text-green-700 text-[11px] mt-1">
@@ -1711,7 +1711,7 @@ export function HackathonSponsors() {
                                       </p>
                                       {currentContract.signatures.organizerSignedAt && (
                                         <p className="text-gray-400 text-[10px] mt-1">
-                                          {new Date(currentContract.signatures.organizerSignedAt).toLocaleString('ar-SA')}
+                                          {new Date(currentContract.signatures.organizerSignedAt).toLocaleString('ar-SA-u-ca-gregory')}
                                         </p>
                                       )}
                                     </>
@@ -1728,7 +1728,7 @@ export function HackathonSponsors() {
                                       </p>
                                       {currentContract.signatures.sponsorSignedAt && (
                                         <p className="text-gray-400 text-[10px] mt-1">
-                                          {new Date(currentContract.signatures.sponsorSignedAt).toLocaleString('ar-SA')}
+                                          {new Date(currentContract.signatures.sponsorSignedAt).toLocaleString('ar-SA-u-ca-gregory')}
                                         </p>
                                       )}
                                     </>
@@ -2004,7 +2004,7 @@ export function HackathonSponsors() {
                           </p>
                           {contract.signatures.organizerSignedAt && (
                             <p className="text-gray-400 text-[11px] mt-1">
-                              {new Date(contract.signatures.organizerSignedAt).toLocaleString('ar-SA')}
+                              {new Date(contract.signatures.organizerSignedAt).toLocaleString('ar-SA-u-ca-gregory')}
                             </p>
                           )}
                         </>
@@ -2024,7 +2024,7 @@ export function HackathonSponsors() {
                           </p>
                           {contract.signatures.sponsorSignedAt && (
                             <p className="text-gray-400 text-[11px] mt-1">
-                              {new Date(contract.signatures.sponsorSignedAt).toLocaleString('ar-SA')}
+                              {new Date(contract.signatures.sponsorSignedAt).toLocaleString('ar-SA-u-ca-gregory')}
                             </p>
                           )}
                         </>

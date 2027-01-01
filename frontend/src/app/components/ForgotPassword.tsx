@@ -34,6 +34,8 @@ export function ForgotPassword() {
     } catch (err) {
       if (err instanceof ApiError && err.status === 501) {
         toast.info("هذا الدور قريباً");
+      } else if (err instanceof ApiError && err.status === 429) {
+        toast.error(err.message);
       } else {
         toast.error("تعذّر الإرسال، حاولي بعد قليل");
       }
@@ -59,6 +61,10 @@ export function ForgotPassword() {
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         toast.error("الكود غير صحيح أو منتهي");
+      } else if (err instanceof ApiError && err.status === 429) {
+        toast.error(err.message);
+        setCode("");
+        setStage("email");
       } else {
         toast.error("تعذّر إعادة التعيين، حاولي مرة أخرى");
       }

@@ -4,6 +4,7 @@ import { pool } from '../db/pool';
 import { hashPassword, verifyPassword } from '../lib/password';
 import { signJwt } from '../lib/jwt';
 import { generateOtp } from '../lib/otp';
+import { MAX_CODES, MAX_TRIES, clearAction, countAction, tooManyCodes, tooManyTries } from '../lib/codeLimits';
 import { sendOtpEmail, sendPasswordResetEmail } from '../lib/mail';
 import { toDbRole, toFrontendRole } from '../lib/roles';
 
@@ -178,12 +179,14 @@ export const login = async (req: Request, res: Response) => {
     if (!ok) {
       return res.status(401).json({ error: 'invalid credentials' });
     }
+    if ((await countAction(member.M_ID, 'login')) > MAX_CODES.login) return tooManyCodes(res);
 
     const otp = generateOtp();
     await pool.execute(
       'UPDATE member SET verification_code = ?, verification_code_expires_at = DATE_ADD(NOW(), INTERVAL ? MINUTE) WHERE M_ID = ?',
       [otp, OTP_TTL_MINUTES, member.M_ID]
     );
+    await clearAction(member.M_ID, 'login_try');
     try {
       await sendOtpEmail(email, otp, OTP_TTL_MINUTES);
     } catch (mailErr) {
@@ -223,14 +226,25 @@ export const verifyOtp = async (req: Request, res: Response) => {
     }
 
     const member = rows[0];
-    if (!member.verification_code || member.verification_code !== String(code)) {
-      return res.status(401).json({ error: 'invalid or expired code' });
-    }
-    if (isExpired(member.verification_code_expires_at)) {
-      await pool.execute(
+    const cancelCode = () =>
+      pool.execute(
         'UPDATE member SET verification_code = NULL, verification_code_expires_at = NULL WHERE M_ID = ?',
         [member.M_ID]
       );
+    if (!member.verification_code) {
+      return res.status(401).json({ error: 'invalid or expired code' });
+    }
+    if (isExpired(member.verification_code_expires_at)) {
+      await cancelCode();
+      return res.status(401).json({ error: 'invalid or expired code' });
+    }
+    const tries = await countAction(member.M_ID, 'login_try');
+    const correct = member.verification_code === String(code);
+    if (tries > MAX_TRIES || (!correct && tries === MAX_TRIES)) {
+      await cancelCode();
+      return tooManyTries(res);
+    }
+    if (!correct) {
       return res.status(401).json({ error: 'invalid or expired code' });
     }
 
@@ -238,6 +252,7 @@ export const verifyOtp = async (req: Request, res: Response) => {
       'UPDATE member SET is_verified = 1, verification_code = NULL, verification_code_expires_at = NULL WHERE M_ID = ?',
       [member.M_ID]
     );
+    await clearAction(member.M_ID, 'login_try');
 
     const token = signJwt({ memberId: member.M_ID, role: dbRole });
 
@@ -278,12 +293,14 @@ export const forgotPassword = async (req: Request, res: Response) => {
     if (rows.length === 0) {
       return res.json({ status: 'reset_email_sent' });
     }
+    if ((await countAction(rows[0].M_ID, 'reset')) > MAX_CODES.reset) return tooManyCodes(res);
 
     const code = generateOtp();
     await pool.execute(
       'UPDATE member SET password_reset_code = ?, password_reset_expires_at = DATE_ADD(NOW(), INTERVAL ? MINUTE) WHERE M_ID = ?',
       [code, RESET_TTL_MINUTES, rows[0].M_ID]
     );
+    await clearAction(rows[0].M_ID, 'reset_try');
     try {
       await sendPasswordResetEmail(email, code, RESET_TTL_MINUTES);
     } catch (mailErr) {
@@ -323,14 +340,25 @@ export const resetPassword = async (req: Request, res: Response) => {
     }
     const member = rows[0];
 
-    if (!member.password_reset_code || member.password_reset_code !== String(code)) {
-      return res.status(401).json({ error: 'invalid or expired code' });
-    }
-    if (isExpired(member.password_reset_expires_at)) {
-      await pool.execute(
+    const cancelCode = () =>
+      pool.execute(
         'UPDATE member SET password_reset_code = NULL, password_reset_expires_at = NULL WHERE M_ID = ?',
         [member.M_ID]
       );
+    if (!member.password_reset_code) {
+      return res.status(401).json({ error: 'invalid or expired code' });
+    }
+    if (isExpired(member.password_reset_expires_at)) {
+      await cancelCode();
+      return res.status(401).json({ error: 'invalid or expired code' });
+    }
+    const tries = await countAction(member.M_ID, 'reset_try');
+    const correct = member.password_reset_code === String(code);
+    if (tries > MAX_TRIES || (!correct && tries === MAX_TRIES)) {
+      await cancelCode();
+      return tooManyTries(res);
+    }
+    if (!correct) {
       return res.status(401).json({ error: 'invalid or expired code' });
     }
 
@@ -339,6 +367,7 @@ export const resetPassword = async (req: Request, res: Response) => {
       'UPDATE member SET M_password = ?, password_reset_code = NULL, password_reset_expires_at = NULL WHERE M_ID = ?',
       [newHash, member.M_ID]
     );
+    await clearAction(member.M_ID, 'reset_try');
 
     return res.json({ status: 'password_reset' });
   } catch (err) {
@@ -367,12 +396,14 @@ export const resendOtp = async (req: Request, res: Response) => {
     if (rows.length === 0) {
       return res.json({ status: 'otp_sent' });
     }
+    if ((await countAction(rows[0].M_ID, 'resend')) > MAX_CODES.resend) return tooManyCodes(res);
 
     const otp = generateOtp();
     await pool.execute(
       'UPDATE member SET verification_code = ?, verification_code_expires_at = DATE_ADD(NOW(), INTERVAL ? MINUTE) WHERE M_ID = ?',
       [otp, OTP_TTL_MINUTES, rows[0].M_ID]
     );
+    await clearAction(rows[0].M_ID, 'login_try');
     try {
       await sendOtpEmail(email, otp, OTP_TTL_MINUTES);
     } catch (mailErr) {

@@ -70,7 +70,7 @@ function formatDateAr(iso: string | null): string {
   // Handles "YYYY-MM-DD HH:MM:SS" (mysql2 dateStrings) and ISO timestamps.
   const d = new Date(iso.replace(' ', 'T'));
   if (Number.isNaN(d.getTime())) return '—';
-  return d.toLocaleDateString('ar-SA', { day: '2-digit', month: 'long', year: 'numeric' });
+  return d.toLocaleDateString('ar-SA-u-ca-gregory', { day: '2-digit', month: 'long', year: 'numeric' });
 }
 
 function toUiRegistration(r: ApiRegistration): Registration {

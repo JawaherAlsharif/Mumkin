@@ -372,7 +372,7 @@ export function HackathonProjects() {
     if (!raw) return '—';
     const d = new Date(raw);
     if (Number.isNaN(d.getTime())) return '—';
-    return d.toLocaleString('ar-SA', { dateStyle: 'long', timeStyle: 'short' });
+    return d.toLocaleString('ar-SA-u-ca-gregory', { dateStyle: 'long', timeStyle: 'short' });
   };
   const submissionStart = formatHackathonDate(hackathonDates.submissionStart);
   const submissionEnd = formatHackathonDate(hackathonDates.submissionEnd);
@@ -923,7 +923,7 @@ export function HackathonProjects() {
       track: p.trackName ?? '—',
       trackId: 1,
       time: p.submittedAt
-        ? new Date(p.submittedAt).toLocaleString('ar-SA', { dateStyle: 'short', timeStyle: 'short' })
+        ? new Date(p.submittedAt).toLocaleString('ar-SA-u-ca-gregory', { dateStyle: 'short', timeStyle: 'short' })
         : '—',
       stages: { total: 1, completed: p.status === 'completed' ? 1 : 0 },
       status: p.status,
@@ -1364,7 +1364,7 @@ export function HackathonProjects() {
                         const owner = a.type === 'team' ? (a.teamName ?? '—') : (a.participantName ?? '—');
                         const title = a.projectName?.trim() || `مشروع ${owner}`;
                         const time = a.submittedAt
-                          ? new Date(a.submittedAt).toLocaleString('ar-SA', { dateStyle: 'short', timeStyle: 'short' })
+                          ? new Date(a.submittedAt).toLocaleString('ar-SA-u-ca-gregory', { dateStyle: 'short', timeStyle: 'short' })
                           : '—';
                         const color = PROJECT_COLORS[idx % PROJECT_COLORS.length];
                         return (
@@ -2076,7 +2076,7 @@ export function HackathonProjects() {
                           <div className="flex-1 min-w-0">
                             <p className="text-sm text-gray-900 truncate" style={{ fontWeight: 700 }}>{evaluation.judgeName}</p>
                             <p className="text-xs text-gray-500 truncate">
-                              تم التقييم في {new Date(evaluation.evaluatedAt).toLocaleString('ar-SA', { dateStyle: 'short', timeStyle: 'short' })}
+                              تم التقييم في {new Date(evaluation.evaluatedAt).toLocaleString('ar-SA-u-ca-gregory', { dateStyle: 'short', timeStyle: 'short' })}
                             </p>
                           </div>
                           <div className="text-center flex-shrink-0">
@@ -2397,7 +2397,7 @@ export function HackathonProjects() {
                 {hackathonDates.judgingEnd && (
                   <p className="text-xs text-gray-500 mb-2">
                     <span style={{ fontWeight: 600 }}>نهاية التقييم الحالية:</span>{' '}
-                    {new Date(hackathonDates.judgingEnd).toLocaleString('ar-SA', {
+                    {new Date(hackathonDates.judgingEnd).toLocaleString('ar-SA-u-ca-gregory', {
                       dateStyle: 'long',
                       timeStyle: 'short',
                     })}
@@ -2659,13 +2659,13 @@ export function HackathonProjects() {
                       {hackathonDates.submissionEnd && (
                         <p>
                           <span style={{ fontWeight: 600 }}>إغلاق التسليم:</span>{' '}
-                          {new Date(hackathonDates.submissionEnd).toLocaleString('ar-SA', { dateStyle: 'long', timeStyle: 'short' })}
+                          {new Date(hackathonDates.submissionEnd).toLocaleString('ar-SA-u-ca-gregory', { dateStyle: 'long', timeStyle: 'short' })}
                         </p>
                       )}
                       {hackathonDates.winnersDate && (
                         <p>
                           <span style={{ fontWeight: 600 }}>إعلان الفائزين:</span>{' '}
-                          {new Date(hackathonDates.winnersDate).toLocaleString('ar-SA', { dateStyle: 'long', timeStyle: 'short' })}
+                          {new Date(hackathonDates.winnersDate).toLocaleString('ar-SA-u-ca-gregory', { dateStyle: 'long', timeStyle: 'short' })}
                         </p>
                       )}
                     </div>
@@ -2706,13 +2706,13 @@ export function HackathonProjects() {
                       {hackathonDates.hackathonStart && (
                         <p>
                           <span style={{ fontWeight: 600 }}>بداية الهاكاثون:</span>{' '}
-                          {new Date(hackathonDates.hackathonStart).toLocaleString('ar-SA', { dateStyle: 'long', timeStyle: 'short' })}
+                          {new Date(hackathonDates.hackathonStart).toLocaleString('ar-SA-u-ca-gregory', { dateStyle: 'long', timeStyle: 'short' })}
                         </p>
                       )}
                       {hackathonDates.judgingStart && (
                         <p>
                           <span style={{ fontWeight: 600 }}>بداية التقييم:</span>{' '}
-                          {new Date(hackathonDates.judgingStart).toLocaleString('ar-SA', { dateStyle: 'long', timeStyle: 'short' })}
+                          {new Date(hackathonDates.judgingStart).toLocaleString('ar-SA-u-ca-gregory', { dateStyle: 'long', timeStyle: 'short' })}
                         </p>
                       )}
                     </div>
