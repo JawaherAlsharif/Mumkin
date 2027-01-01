@@ -1,6 +1,7 @@
 // Browser side. Vercel accepts requests up to 4.5 MB, so bigger ones
 // go to Blob first and the API picks them up from there.
 import './sign-out';
+import { cleanEmails } from './clean-emails';
 import { upload } from '@vercel/blob/client';
 
 const LIMIT = 4 * 1024 * 1024;
@@ -16,6 +17,7 @@ function sizeOf(body) {
 
 window.fetch = async (input, init = {}) => {
   const isApi = typeof input === 'string' && input.startsWith('/api/');
+  if (isApi && typeof init.body === 'string') init = { ...init, body: cleanEmails(init.body) };
   if (!isApi || input.startsWith('/api/_deploy/') || sizeOf(init.body) <= LIMIT) {
     return originalFetch(input, init);
   }

@@ -55,11 +55,16 @@ mysql.createPool = (options: object) => {
   return pool;
 };
 
-// Email: wait for it before the function pauses
+// Email: wait for it before the function pauses. Addresses copied from
+// Arabic pages can carry invisible direction marks that Gmail rejects.
+const INVISIBLE = /[\u200B\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069\uFEFF]/g;
 const createTransport = nodemailer.createTransport;
 nodemailer.createTransport = (...args: unknown[]) => {
   const transport = createTransport(...args);
   const sendMail = transport.sendMail.bind(transport);
-  transport.sendMail = (...mail: unknown[]) => track(sendMail(...mail));
+  transport.sendMail = (mail: any, ...rest: unknown[]) => {
+    const to = typeof mail?.to === 'string' ? mail.to.replace(INVISIBLE, '') : mail?.to;
+    return track(sendMail({ ...mail, to }, ...rest));
+  };
   return transport;
 };

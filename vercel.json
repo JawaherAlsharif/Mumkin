@@ -17,6 +17,11 @@
       "source": "/",
       "destination": "/Prototype/",
       "permanent": false
+    },
+    {
+      "source": "/uploads/(.*)",
+      "destination": "/api/uploads/$1",
+      "permanent": false
     }
   ],
   "rewrites": [
