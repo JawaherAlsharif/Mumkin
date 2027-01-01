@@ -1,5 +1,6 @@
 // Browser side. Vercel accepts requests up to 4.5 MB, so bigger ones
 // go to Blob first and the API picks them up from there.
+import './sign-out';
 import { upload } from '@vercel/blob/client';
 
 const LIMIT = 4 * 1024 * 1024;
@@ -24,7 +25,7 @@ window.fetch = async (input, init = {}) => {
   const type = request.headers.get('content-type');
   const body = await request.blob();
   const stored = await upload('tmp/body', body, {
-    access: 'public',
+    access: 'private',
     contentType: 'application/octet-stream',
     handleUploadUrl: '/api/_deploy/upload',
     clientPayload: headers.get('authorization') || '',

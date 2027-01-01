@@ -32,7 +32,35 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' },
 });
 
+// Link preview when the site is shared
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'localhost:3000';
+const title = 'ممكّن | منصة عربية لإدارة الهاكاثونات';
+const about = 'تجمع المنظم والراعي والمشارك والمحكّم في نظام واحد متكامل';
+const image = `https://${domain}/Prototype/share.jpg`;
+fs.copyFileSync(path.join(root, 'deploy/share.jpg'), path.join(out, 'Prototype/share.jpg'));
+
+const head = `
+    <script src="/Prototype/large-uploads.js"></script>
+    <meta name="description" content="${about}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ممكّن" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${about}" />
+    <meta property="og:url" content="https://${domain}/Prototype/" />
+    <meta property="og:image" content="${image}" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${image}" />`;
+
 const page = path.join(out, 'Prototype/index.html');
-const html = fs.readFileSync(page, 'utf8');
-fs.writeFileSync(page, html.replace('<head>', '<head>\n    <script src="/Prototype/large-uploads.js"></script>'));
+const html = fs
+  .readFileSync(page, 'utf8')
+  .replace(/<title>.*?<\/title>/s, `<title>${title}</title>`)
+  // charset stays first so Arabic is read correctly
+  .replace(/<meta charset=[^>]*>/i, (charset) => charset + head);
+if (!html.includes(head)) throw new Error('index.html changed: could not add the page settings');
+fs.writeFileSync(page, html);
 console.log('Site ready');
