@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router";
-import { Bell, Sparkles, LogOut } from "lucide-react";
+import { Bell, LogOut } from "lucide-react";
 import { clearAuth } from "../../lib/auth";
 import { apiGet } from "../../lib/api";
+import { MobileMenu } from "./MobileMenu";
+import { MumkinLogo } from "./MumkinLogo";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
@@ -94,12 +96,7 @@ export function SponsorNavbar({ activePage }: SponsorNavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Logo - يروح للصفحة الرئيسية */}
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="w-9 h-9 rounded-xl bg-[#e35654] flex items-center justify-center shadow-sm">
-            <Sparkles className="w-5 h-5 text-white" />
-          </div>
-          <span className="text-xl text-gray-900" style={{ fontWeight: 700 }}>
-            مُمكّن
-          </span>
+          <MumkinLogo />
         </Link>
 
         {/* Nav pills (centered) */}
@@ -176,27 +173,14 @@ export function SponsorNavbar({ activePage }: SponsorNavbarProps) {
           >
             <LogOut className="w-4 h-4" />
           </button>
-        </div>
 
-        {/* ── Mobile Nav ── */}
-        <div className="md:hidden flex items-center gap-1 overflow-x-auto scrollbar-hide">
-          {NAV_ITEMS.map((item) => {
-            const active = activePage === item.page;
-            return (
-              <button
-                key={item.page}
-                onClick={() => navigate(item.path)}
-                className="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs transition-all"
-                style={{
-                  fontWeight: active ? 700 : 500,
-                  color: active ? "#e35654" : "#6b7280",
-                  background: active ? "#fef2f2" : "transparent",
-                }}
-              >
-                {item.label}
-              </button>
-            );
-          })}
+          <MobileMenu
+            items={NAV_ITEMS.map((item) => ({
+              label: item.label,
+              active: activePage === item.page,
+              onSelect: () => navigate(item.path),
+            }))}
+          />
         </div>
       </div>
 

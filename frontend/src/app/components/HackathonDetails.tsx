@@ -625,7 +625,7 @@ export function HackathonDetails() {
                         )}
 
                         {/* Header — icon + name */}
-                        <div className="flex items-start gap-3 mb-4">
+                        <div className={`flex items-start gap-3 mb-4 ${isLocked ? "mt-5 lg:mt-0" : ""}`}>
                           <div
                             className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
                             style={{ background: pkg.bg }}

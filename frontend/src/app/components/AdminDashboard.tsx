@@ -147,7 +147,7 @@ export function AdminDashboard() {
           </svg>
 
           {/* Small decorative shapes - scattered */}
-          <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
+          <div className="hero-shapes absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
             {/* Small circles */}
             <div className="absolute top-20 left-32 w-3 h-3 bg-yellow-400 rounded-full opacity-70"></div>
             <div className="absolute top-40 right-48 w-2 h-2 bg-cyan-400 rounded-full opacity-60"></div>
@@ -168,7 +168,7 @@ export function AdminDashboard() {
           </div>
 
           {/* Floating Icons */}
-          <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
+          <div className="hero-icons absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
             {/* Top Right - Calendar */}
             <div className="absolute top-20 right-32 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center rotate-12 animate-float" style={{ animation: 'float 6s ease-in-out infinite' }}>
               <Calendar className="w-6 h-6 text-blue-600" />
@@ -225,17 +225,17 @@ export function AdminDashboard() {
               أدوات متكاملة لإدارة تفاصيل الهاكاثونات من التخطيط إلى التنفيذ،<br />
               صممت خصيصاً لمساعدتك على النجاح.
             </p>
-            <div className="flex items-center justify-center gap-4">
+            <div className="flex items-center justify-center gap-3 sm:gap-4">
               <Link 
                 to="/admin/create-hackathon" 
-                className="px-10 py-4 rounded-xl bg-[#e35654] text-white hover:bg-[#cc4a48] shadow-lg shadow-[#e35654]/30 transition-all hover:shadow-xl hover:-translate-y-0.5" 
+                className="px-4 sm:px-10 py-3.5 sm:py-4 text-sm sm:text-base whitespace-nowrap rounded-xl bg-[#e35654] text-white hover:bg-[#cc4a48] shadow-lg shadow-[#e35654]/30 transition-all hover:shadow-xl hover:-translate-y-0.5" 
                 style={{ fontWeight: 600 }}
               >
                 أطلق هاكاثونك الآن
               </Link>
               <Link 
                 to="/admin/my-hackathons" 
-                className="px-10 py-4 rounded-xl bg-white text-gray-700 border-2 border-gray-200 hover:border-[#e35654] hover:text-[#e35654] hover:bg-[#fef2f4] transition-all hover:-translate-y-0.5" 
+                className="px-4 sm:px-10 py-3.5 sm:py-4 text-sm sm:text-base whitespace-nowrap rounded-xl bg-white text-gray-700 border-2 border-gray-200 hover:border-[#e35654] hover:text-[#e35654] hover:bg-[#fef2f4] transition-all hover:-translate-y-0.5" 
                 style={{ fontWeight: 600 }}
               >
                 استعرض هاكاثونات سابقة

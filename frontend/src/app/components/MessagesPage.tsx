@@ -339,9 +339,10 @@ export function MessagesPage() {
         setConversations(mapped);
         if (mapped.length > 0) {
           // لو جاي من زر "محادثة" في صفحة الرعايات/العقود (?app=ID)،
-          // نختار المحادثة الصحيحة. وإلا الأولى افتراضياً.
+          // نختار المحادثة الصحيحة. وإلا الأولى افتراضياً (في الجوال تظهر القائمة أولاً).
           const target = requestedAppId && mapped.find((c) => c.id === requestedAppId);
-          setSelected(target ? target.id : mapped[0].id);
+          const isPhone = window.matchMedia("(max-width: 767px)").matches;
+          setSelected(target ? target.id : isPhone ? null : mapped[0].id);
         }
       })
       .catch((err: unknown) => {
@@ -395,6 +396,8 @@ export function MessagesPage() {
   }, [selected, currentUser]);
 
   const conv = conversations.find((c) => c.id === selected) ?? null;
+  // الجوال يعرض القائمة أو المحادثة، والشاشات الأكبر تعرضهما معاً
+  const showList = !conv && conversations.length > 0;
 
   // مزامنة المرحلة المعروضة عند تغيير المحادثة. بعد ما العقد ينكمل (step 3)
   // الافتراضي يصير المحادثة الحرّة (viewedStep=0) — يفتح العقد فقط لو ضغط
@@ -463,9 +466,9 @@ export function MessagesPage() {
   };
 
   return (
-    <div dir="rtl" className="flex flex-col bg-gray-50" style={{ height: "calc(100vh - 64px)" }}>
+    <div dir="rtl" className="flex flex-col bg-gray-50 h-[calc(100dvh-64px)]">
       {/* Title bar */}
-      <div className="bg-white border-b border-gray-200 flex-shrink-0">
+      <div className={`bg-white border-b border-gray-200 flex-shrink-0 ${conv ? "hidden md:block" : ""}`}>
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-4">
           <div className="flex items-center gap-3">
             <button
@@ -489,7 +492,7 @@ export function MessagesPage() {
       {/* Layout */}
       <div className="flex flex-1 overflow-hidden max-w-6xl mx-auto w-full">
         {/* Conversations Sidebar */}
-        <div className="w-72 flex-shrink-0 bg-white border-l border-gray-100 flex flex-col">
+        <div className={`w-full md:w-72 flex-shrink-0 bg-white border-l border-gray-100 flex-col ${showList ? "flex" : "hidden md:flex"}`}>
           {/* Search */}
           <div className="px-4 py-3 border-b border-gray-100">
             <div className="relative">
@@ -557,7 +560,7 @@ export function MessagesPage() {
         </div>
 
         {/* Chat Window */}
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className={`flex-1 flex-col min-w-0 ${showList ? "hidden md:flex" : "flex"}`}>
           {loading ? (
             <div className="flex-1 flex items-center justify-center text-gray-500 text-sm gap-2">
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -569,13 +572,22 @@ export function MessagesPage() {
             </div>
           ) : !conv ? (
             <div className="flex-1 flex items-center justify-center text-gray-500 text-sm px-6 text-center">
-              لا توجد محادثات بعد. ستظهر هنا بعد التقدّم على باقات الرعاية.
+              {conversations.length > 0
+                ? "اختر محادثة من القائمة."
+                : "لا توجد محادثات بعد. ستظهر هنا بعد التقدّم على باقات الرعاية."}
             </div>
           ) : (
             <>
           {/* Chat Header */}
           <div className="bg-white border-b border-gray-100 px-5 py-3.5 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-3">
+              <button
+                onClick={() => setSelected(null)}
+                aria-label="العودة للمحادثات"
+                className="md:hidden w-9 h-9 rounded-xl flex items-center justify-center bg-gray-50 text-gray-600 flex-shrink-0"
+              >
+                <ArrowRight className="w-5 h-5" />
+              </button>
               <div className="relative">
                 <div
                   className="w-9 h-9 rounded-xl flex items-center justify-center text-white text-sm"
@@ -715,7 +727,7 @@ export function MessagesPage() {
                           {conv.avatar}
                         </div>
                       )}
-                      <div className={`max-w-[65%] flex flex-col gap-1 ${m.from === "me" ? "items-end" : "items-start"}`}>
+                      <div className={`max-w-[80%] md:max-w-[65%] flex flex-col gap-1 ${m.from === "me" ? "items-end" : "items-start"}`}>
                         <div
                           className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${
                             m.from === "me"
@@ -783,7 +795,7 @@ export function MessagesPage() {
                     onChange={(e) => setNewMsg(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && send()}
                     placeholder="اكتب رسالتك هنا..."
-                    className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:border-[#e35654] focus:ring-2 focus:ring-[#e35654]/10 transition-all"
+                    className="flex-1 min-w-0 px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:border-[#e35654] focus:ring-2 focus:ring-[#e35654]/10 transition-all"
                   />
                   <button
                     onClick={send}

@@ -1,7 +1,7 @@
 import { Outlet, useLocation, Navigate } from "react-router";
 import { AdminNavbar, type AdminNavPage } from "./AdminNavbar";
-import { Sparkles } from "lucide-react";
 import { getUser } from "../../lib/auth";
+import { MumkinLogo } from "./MumkinLogo";
 
 /** Maps pathname segments to AdminNavbar active page */
 function getActivePage(pathname: string): AdminNavPage {
@@ -45,12 +45,7 @@ export function AdminLayout() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-[#e35654] flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-white" />
-              </div>
-              <span className="text-gray-700" style={{ fontWeight: 600 }}>
-                مُمكّن
-              </span>
+              <MumkinLogo className="h-12" />
             </div>
             <p className="text-gray-400 text-sm">
               © 2026 مُمكّن — منصة الهاكاثونات الرقمية. جميع الحقوق محفوظة.

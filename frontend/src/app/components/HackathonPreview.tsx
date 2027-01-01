@@ -289,7 +289,7 @@ export default function HackathonPreview() {
             </div>
             <Link
               to={id ? `/admin/create-hackathon/${id}` : '/admin/create-hackathon'}
-              className="px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-all flex items-center gap-2"
+              className="flex-shrink-0 px-2 sm:px-4 py-2 rounded-lg text-sm sm:text-base text-gray-600 hover:bg-gray-100 transition-all flex items-center gap-2"
             >
               <X className="w-5 h-5" />
               إغلاق المعاينة
@@ -299,18 +299,18 @@ export default function HackathonPreview() {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <div className="grid grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Sidebar - View Modes */}
-          <div className="col-span-3">
-            <div className="bg-white rounded-2xl border border-gray-200 p-4 sticky top-24">
+          <div className="lg:col-span-3">
+            <div className="bg-white rounded-2xl border border-gray-200 p-4 lg:sticky lg:top-24">
               <h3 className="text-sm text-gray-900 mb-4" style={{ fontWeight: 700 }}>
                 اختر المنظور
               </h3>
-              <div className="space-y-2">
+              <div className="flex lg:block gap-2 lg:gap-0 lg:space-y-2">
                 {/* Participant View */}
                 <button
                   onClick={() => setViewMode('participant')}
-                  className={`w-full px-4 py-3 rounded-xl text-right transition-all flex items-center gap-3 ${
+                  className={`w-full px-2 sm:px-4 py-3 rounded-xl text-center sm:text-right transition-all flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 ${
                     viewMode === 'participant'
                       ? 'bg-[#e35654] text-white shadow-md'
                       : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
@@ -319,8 +319,8 @@ export default function HackathonPreview() {
                 >
                   <Users className="w-5 h-5" />
                   <div>
-                    <div className="text-sm">منظور المشارك</div>
-                    <div className={`text-xs ${viewMode === 'participant' ? 'text-white/80' : 'text-gray-500'}`}>
+                    <div className="text-xs sm:text-sm">منظور المشارك</div>
+                    <div className={`hidden lg:block text-xs ${viewMode === 'participant' ? 'text-white/80' : 'text-gray-500'}`}>
                       صفحة التفاصيل الكاملة
                     </div>
                   </div>
@@ -329,7 +329,7 @@ export default function HackathonPreview() {
                 {/* Sponsor View */}
                 <button
                   onClick={() => setViewMode('sponsor')}
-                  className={`w-full px-4 py-3 rounded-xl text-right transition-all flex items-center gap-3 ${
+                  className={`w-full px-2 sm:px-4 py-3 rounded-xl text-center sm:text-right transition-all flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 ${
                     viewMode === 'sponsor'
                       ? 'bg-[#e35654] text-white shadow-md'
                       : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
@@ -338,8 +338,8 @@ export default function HackathonPreview() {
                 >
                   <Building2 className="w-5 h-5" />
                   <div>
-                    <div className="text-sm">منظور الراعي</div>
-                    <div className={`text-xs ${viewMode === 'sponsor' ? 'text-white/80' : 'text-gray-500'}`}>
+                    <div className="text-xs sm:text-sm">منظور الراعي</div>
+                    <div className={`hidden lg:block text-xs ${viewMode === 'sponsor' ? 'text-white/80' : 'text-gray-500'}`}>
                       صفحة التفاصيل والرعاية
                     </div>
                   </div>
@@ -348,7 +348,7 @@ export default function HackathonPreview() {
                 {/* Workspace View */}
                 <button
                   onClick={() => setViewMode('workspace')}
-                  className={`w-full px-4 py-3 rounded-xl text-right transition-all flex items-center gap-3 ${
+                  className={`w-full px-2 sm:px-4 py-3 rounded-xl text-center sm:text-right transition-all flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 ${
                     viewMode === 'workspace'
                       ? 'bg-[#e35654] text-white shadow-md'
                       : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
@@ -357,15 +357,15 @@ export default function HackathonPreview() {
                 >
                   <Layout className="w-5 h-5" />
                   <div>
-                    <div className="text-sm">مساحة العمل</div>
-                    <div className={`text-xs ${viewMode === 'workspace' ? 'text-white/80' : 'text-gray-500'}`}>
+                    <div className="text-xs sm:text-sm">مساحة العمل</div>
+                    <div className={`hidden lg:block text-xs ${viewMode === 'workspace' ? 'text-white/80' : 'text-gray-500'}`}>
                       واجهة المشارك الداخلية
                     </div>
                   </div>
                 </button>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-gray-200">
+              <div className="mt-4 pt-4 lg:mt-6 lg:pt-6 border-t border-gray-200">
                 <p className="text-xs text-gray-500 leading-relaxed">
                   💡 استخدم المعاينة للتحقق من كيفية ظهور الهاكاثون للمشاركين والرعاة قبل النشر
                 </p>
@@ -374,7 +374,7 @@ export default function HackathonPreview() {
           </div>
 
           {/* Preview Content */}
-          <div className="col-span-9">
+          <div className="lg:col-span-9 min-w-0">
             {/* Participant View */}
             {viewMode === 'participant' && (
               <div className="bg-white rounded-2xl overflow-hidden shadow-sm">
@@ -384,14 +384,14 @@ export default function HackathonPreview() {
 
                   {/* Top Bar */}
                   <div className="absolute top-6 right-6 left-6 flex items-center justify-between">
-                    <div className="flex items-center gap-3 flex-wrap">
+                    <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
                       {hackathonData.type && (
-                        <span className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm" style={{ fontWeight: 600 }}>
+                        <span className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm" style={{ fontWeight: 600 }}>
                           {hackathonData.type}
                         </span>
                       )}
                       {hackathonData.tags.map((tag, idx) => (
-                        <span key={idx} className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm" style={{ fontWeight: 600 }}>
+                        <span key={idx} className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm" style={{ fontWeight: 600 }}>
                           {tag}
                         </span>
                       ))}
@@ -399,13 +399,13 @@ export default function HackathonPreview() {
                   </div>
 
                   {/* Bottom Info */}
-                  <div className="absolute bottom-0 right-0 left-0 bg-gradient-to-t from-black/60 to-transparent p-8">
+                  <div className="absolute bottom-0 right-0 left-0 bg-gradient-to-t from-black/60 to-transparent p-5 sm:p-8">
                     <div className="flex items-center gap-3 mb-3">
                       <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center overflow-hidden flex-shrink-0">
                         {renderLogo('w-full h-full')}
                       </div>
                       <div>
-                        <h1 className="text-white text-2xl mb-1" style={{ fontWeight: 700 }}>
+                        <h1 className="text-white text-xl sm:text-2xl mb-1" style={{ fontWeight: 700 }}>
                           {hackathonData.title}
                         </h1>
                         <p className="text-white/90 text-sm">{hackathonData.org}</p>
@@ -415,7 +415,7 @@ export default function HackathonPreview() {
                 </div>
 
                 {/* Stats Bar */}
-                <div className="grid grid-cols-4 gap-6 px-8 py-6 border-b border-gray-100">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 px-4 sm:px-8 py-6 border-b border-gray-100">
                   <div className="text-center">
                     <div className="flex items-center justify-center mb-2">
                       <Trophy className="w-6 h-6 text-yellow-500" />
@@ -458,10 +458,10 @@ export default function HackathonPreview() {
                 </div>
 
                 {/* Content */}
-                <div className="p-8">
-                  <div className="grid grid-cols-3 gap-8">
+                <div className="p-5 sm:p-8">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {/* Main Content */}
-                    <div className="col-span-2 space-y-8">
+                    <div className="md:col-span-2 space-y-8">
                       {/* About */}
                       <div>
                         <h2 className="text-xl text-gray-900 mb-4 flex items-center gap-2" style={{ fontWeight: 700 }}>
@@ -574,14 +574,14 @@ export default function HackathonPreview() {
 
                   {/* Top Bar */}
                   <div className="absolute top-6 right-6 left-6 flex items-center justify-between">
-                    <div className="flex items-center gap-3 flex-wrap">
+                    <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
                       {hackathonData.type && (
-                        <span className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm" style={{ fontWeight: 600 }}>
+                        <span className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm" style={{ fontWeight: 600 }}>
                           {hackathonData.type}
                         </span>
                       )}
                       {hackathonData.tags.map((tag, idx) => (
-                        <span key={idx} className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm" style={{ fontWeight: 600 }}>
+                        <span key={idx} className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm" style={{ fontWeight: 600 }}>
                           {tag}
                         </span>
                       ))}
@@ -589,13 +589,13 @@ export default function HackathonPreview() {
                   </div>
 
                   {/* Bottom Info */}
-                  <div className="absolute bottom-0 right-0 left-0 bg-gradient-to-t from-black/60 to-transparent p-8">
+                  <div className="absolute bottom-0 right-0 left-0 bg-gradient-to-t from-black/60 to-transparent p-5 sm:p-8">
                     <div className="flex items-center gap-3 mb-3">
                       <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center overflow-hidden flex-shrink-0">
                         {renderLogo('w-full h-full')}
                       </div>
                       <div>
-                        <h1 className="text-white text-2xl mb-1" style={{ fontWeight: 700 }}>
+                        <h1 className="text-white text-xl sm:text-2xl mb-1" style={{ fontWeight: 700 }}>
                           {hackathonData.title}
                         </h1>
                         <p className="text-white/90 text-sm">{hackathonData.org}</p>
@@ -605,7 +605,7 @@ export default function HackathonPreview() {
                 </div>
 
                 {/* Stats Bar */}
-                <div className="grid grid-cols-4 gap-6 px-8 py-6 border-b border-gray-100 bg-gradient-to-br from-purple-50 to-blue-50">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 px-4 sm:px-8 py-6 border-b border-gray-100 bg-gradient-to-br from-purple-50 to-blue-50">
                   <div className="text-center">
                     <div className="flex items-center justify-center mb-2">
                       <Trophy className="w-6 h-6 text-yellow-500" />
@@ -648,10 +648,10 @@ export default function HackathonPreview() {
                 </div>
 
                 {/* Content */}
-                <div className="p-8">
-                  <div className="grid grid-cols-3 gap-8">
+                <div className="p-5 sm:p-8">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {/* Main Content */}
-                    <div className="col-span-2 space-y-8">
+                    <div className="md:col-span-2 space-y-8">
                       {/* About */}
                       <div>
                         <h2 className="text-xl text-gray-900 mb-4 flex items-center gap-2" style={{ fontWeight: 700 }}>
@@ -788,14 +788,14 @@ export default function HackathonPreview() {
 
                   {/* Top Bar — type + tags */}
                   <div className="absolute top-6 right-6 left-6 flex items-center justify-between">
-                    <div className="flex items-center gap-3 flex-wrap">
+                    <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
                       {hackathonData.type && (
-                        <span className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm" style={{ fontWeight: 600 }}>
+                        <span className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm" style={{ fontWeight: 600 }}>
                           {hackathonData.type}
                         </span>
                       )}
                       {hackathonData.tags.map((tag, idx) => (
-                        <span key={idx} className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm" style={{ fontWeight: 600 }}>
+                        <span key={idx} className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm" style={{ fontWeight: 600 }}>
                           {tag}
                         </span>
                       ))}
@@ -803,13 +803,13 @@ export default function HackathonPreview() {
                   </div>
 
                   {/* Bottom Info — logo + title + org */}
-                  <div className="absolute bottom-0 right-0 left-0 bg-gradient-to-t from-black/60 to-transparent p-8">
+                  <div className="absolute bottom-0 right-0 left-0 bg-gradient-to-t from-black/60 to-transparent p-5 sm:p-8">
                     <div className="flex items-center gap-3 mb-3">
                       <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center overflow-hidden flex-shrink-0">
                         {renderLogo('w-full h-full')}
                       </div>
                       <div>
-                        <h1 className="text-white text-2xl mb-1" style={{ fontWeight: 700 }}>
+                        <h1 className="text-white text-xl sm:text-2xl mb-1" style={{ fontWeight: 700 }}>
                           {hackathonData.title}
                         </h1>
                         <p className="text-white/90 text-sm">{hackathonData.org}</p>

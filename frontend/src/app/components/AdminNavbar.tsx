@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { Bell, Sparkles, LogOut } from 'lucide-react';
+import { Bell, LogOut } from 'lucide-react';
 import { clearAuth } from '../../lib/auth';
 import { apiGet } from '../../lib/api';
+import { MobileMenu } from './MobileMenu';
+import { MumkinLogo } from './MumkinLogo';
 
 export type AdminNavPage = 'home' | 'hackathons' | 'create';
 
@@ -38,22 +40,17 @@ export function AdminNavbar({ activePage = 'home' }: AdminNavbarProps) {
       {/* Grid بـ 3 أعمدة متساوية: لوغو يمين، nav منتصف فعلياً، أكشنز يسار.
           استخدام grid بدل justify-between يضمن إن الـ nav في منتصف الصفحة
           بالضبط بغض النظر عن عرض اللوغو/الأكشنز. */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 grid grid-cols-3 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 grid grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_auto] lg:grid-cols-3 items-center">
         {/* Logo - يروح للصفحة الرئيسية */}
         <Link to="/" className="flex items-center gap-2 group justify-self-start">
-          <div className="w-9 h-9 rounded-xl bg-[#e35654] flex items-center justify-center shadow-sm">
-            <Sparkles className="w-5 h-5 text-white" />
-          </div>
-          <span className="text-xl text-gray-900" style={{ fontWeight: 700 }}>
-            مُمكّن
-          </span>
+          <MumkinLogo />
         </Link>
 
         {/* Nav Items — gap-2 للمسافات المتماثلة بين الروابط الثلاثة */}
         <nav className="hidden md:flex items-center gap-2 justify-self-center">
           <Link
             to="/admin"
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm transition-all duration-200 ${
+            className={`flex items-center gap-1.5 md:px-3 lg:px-4 py-2 rounded-xl text-sm whitespace-nowrap transition-all duration-200 ${
               activePage === 'home'
                 ? 'bg-[#e35654]/10 text-[#e35654]'
                 : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
@@ -65,7 +62,7 @@ export function AdminNavbar({ activePage = 'home' }: AdminNavbarProps) {
 
           <Link
             to="/admin/my-hackathons"
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm transition-all duration-200 ${
+            className={`flex items-center gap-1.5 md:px-3 lg:px-4 py-2 rounded-xl text-sm whitespace-nowrap transition-all duration-200 ${
               activePage === 'hackathons'
                 ? 'bg-[#e35654]/10 text-[#e35654]'
                 : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
@@ -77,7 +74,7 @@ export function AdminNavbar({ activePage = 'home' }: AdminNavbarProps) {
 
           <Link
             to="/admin/create-hackathon"
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm transition-all duration-200 ${
+            className={`flex items-center gap-1.5 md:px-3 lg:px-4 py-2 rounded-xl text-sm whitespace-nowrap transition-all duration-200 ${
               activePage === 'create'
                 ? 'bg-[#e35654]/10 text-[#e35654]'
                 : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
@@ -129,6 +126,14 @@ export function AdminNavbar({ activePage = 'home' }: AdminNavbarProps) {
           >
             <LogOut className="w-4 h-4" />
           </button>
+
+          <MobileMenu
+            items={[
+              { label: 'الرئيسية', active: activePage === 'home', onSelect: () => navigate('/admin') },
+              { label: 'إدارة الهاكاثونات', active: activePage === 'hackathons', onSelect: () => navigate('/admin/my-hackathons') },
+              { label: 'إنشاء هاكاثون', active: activePage === 'create', onSelect: () => navigate('/admin/create-hackathon') },
+            ]}
+          />
         </div>
       </div>
     </header>

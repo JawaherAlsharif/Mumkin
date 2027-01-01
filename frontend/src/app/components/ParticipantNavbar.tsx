@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link, useLocation } from "react-router";
-import { Bell, Sparkles, LogOut } from "lucide-react";
+import { Bell, LogOut } from "lucide-react";
 import { clearAuth } from "../../lib/auth";
 import { apiGet, API_URL } from "../../lib/api";
+import { MobileMenu } from "./MobileMenu";
+import { MumkinLogo } from "./MumkinLogo";
 
 interface ApiNotificationStub {
   id: number;
@@ -113,12 +115,7 @@ export function ParticipantNavbar({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Logo links to landing */}
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="w-9 h-9 rounded-xl bg-[#e35654] flex items-center justify-center shadow-sm">
-            <Sparkles className="w-5 h-5 text-white" />
-          </div>
-          <span className="text-xl text-gray-900" style={{ fontWeight: 700 }}>
-            مُمكّن
-          </span>
+          <MumkinLogo />
         </Link>
 
         {/* Nav pills (centered) */}
@@ -199,6 +196,14 @@ export function ParticipantNavbar({
           >
             <LogOut className="w-4 h-4" />
           </button>
+
+          <MobileMenu
+            items={NAV_ITEMS.map((item) => ({
+              label: item.label,
+              active: activePage === item.page,
+              onSelect: () => handleNav(item.page),
+            }))}
+          />
         </div>
       </div>
     </header>

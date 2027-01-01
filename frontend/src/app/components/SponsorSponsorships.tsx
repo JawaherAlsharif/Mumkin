@@ -567,7 +567,7 @@ export function SponsorSponsorships() {
         {/* Filter Bar */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-6">
           {/* Search */}
-          <div className="relative flex-1 max-w-xs">
+          <div className="relative w-full sm:flex-1 sm:max-w-xs">
             <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
               value={search}
@@ -578,7 +578,7 @@ export function SponsorSponsorships() {
           </div>
 
           {/* Tabs */}
-          <div className="flex items-center gap-1.5 bg-white rounded-xl border border-gray-100 p-1">
+          <div className="tab-strip flex items-center gap-1.5 bg-white rounded-xl border border-gray-100 p-1">
             {tabs.map((tab) => (
               <button
                 key={tab}
@@ -601,7 +601,7 @@ export function SponsorSponsorships() {
               {sortKey}
               <svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
             </summary>
-            <div className="absolute left-0 top-full mt-1.5 bg-white rounded-2xl border border-gray-100 shadow-xl z-50 w-44 p-1.5">
+            <div className="absolute right-0 sm:right-auto sm:left-0 top-full mt-1.5 bg-white rounded-2xl border border-gray-100 shadow-xl z-50 w-44 p-1.5">
               {SORT_OPTIONS.map((label) => {
                 const active = sortKey === label;
                 return (
@@ -885,7 +885,7 @@ export function SponsorSponsorships() {
               </div>
 
               {/* Contract Filter Tabs */}
-              <div className="flex items-center gap-1.5 bg-white rounded-xl border border-gray-100 p-1 mb-6 w-fit">
+              <div className="tab-strip flex items-center gap-1.5 bg-white rounded-xl border border-gray-100 p-1 mb-6 w-fit">
                 {contractTabs.map((tab) => (
                   <button
                     key={tab}
@@ -929,7 +929,7 @@ export function SponsorSponsorships() {
                               <h3 className="text-gray-900 text-sm" style={{ fontWeight: 700 }}>
                                 {contract.hackathon}
                               </h3>
-                              <div className="flex items-center gap-2 mt-1">
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
                                 <span className="text-gray-400 text-xs flex items-center gap-1">
                                   <Building2 className="w-3 h-3" />
                                   {contract.organizer}

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import PublishConfirmModal from './PublishConfirmModal';
 import PublishSuccessModal from './PublishSuccessModal';
@@ -220,6 +220,17 @@ export function CreateHackathon() {
   const isPublishedEdit = hackathonStatus === 'published';
   const [isSaving, setIsSaving] = useState(false);
   const [activeSection, setActiveSection] = useState<Section>('basic');
+  const sectionsNavRef = useRef<HTMLElement>(null);
+
+  // On small screens the sections are a swipeable row: keep the current one in the middle
+  useEffect(() => {
+    const nav = sectionsNavRef.current;
+    const current = nav?.querySelector('[data-active="true"]');
+    if (!nav || !current) return;
+    const row = nav.getBoundingClientRect();
+    const item = current.getBoundingClientRect();
+    nav.scrollBy({ left: item.left + item.width / 2 - row.left - row.width / 2, behavior: 'smooth' });
+  }, [activeSection]);
 
   // Snap the active section back to a visible one when entering live-edit mode —
   // e.g. if the user was on "registration" in a draft and the hackathon got published
@@ -1386,13 +1397,13 @@ export function CreateHackathon() {
   return (
     <div dir="rtl" className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-white border-b border-gray-100 sticky top-0 z-40">
+      <header className="bg-white border-b border-gray-100 lg:sticky lg:top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0 w-full md:w-auto md:flex-1">
               <Link 
                 to="/admin" 
-                className="w-9 h-9 rounded-xl flex items-center justify-center bg-gray-50 text-gray-600 hover:bg-gray-100 transition-all"
+                className="w-9 h-9 flex-shrink-0 rounded-xl flex items-center justify-center bg-gray-50 text-gray-600 hover:bg-gray-100 transition-all"
               >
                 <ArrowRight className="w-5 h-5" />
               </Link>
@@ -1405,11 +1416,11 @@ export function CreateHackathon() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 w-full md:w-auto flex-shrink-0">
               <button
                 onClick={handleSaveDraft}
                 disabled={isSaving}
-                className={`px-4 py-2.5 rounded-xl border text-sm transition-all flex items-center gap-2 ${
+                className={`flex-1 md:flex-none justify-center px-4 py-2.5 rounded-xl border text-sm transition-all flex items-center gap-2 ${
                   isSaving
                     ? 'border-gray-200 text-gray-400 cursor-not-allowed'
                     : 'border-gray-200 text-gray-700 hover:bg-gray-50'
@@ -1431,7 +1442,7 @@ export function CreateHackathon() {
                   if (hackathonId) navigate(`/admin/hackathon-preview/${hackathonId}`);
                 }}
                 disabled={isSaving}
-                className={`px-4 py-2.5 rounded-xl text-white text-sm shadow-md shadow-[#e35654]/20 transition-all flex items-center gap-2 ${
+                className={`flex-1 md:flex-none justify-center px-4 py-2.5 rounded-xl text-white text-sm shadow-md shadow-[#e35654]/20 transition-all flex items-center gap-2 ${
                   isSaving ? 'bg-gray-300 cursor-not-allowed' : 'bg-[#e35654] hover:bg-[#cc4a48]'
                 }`}
                 style={{ fontWeight: 600 }}
@@ -1462,12 +1473,12 @@ export function CreateHackathon() {
       )}
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <div className="flex gap-6">
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-6">
           {/* Sidebar */}
-          <aside className="w-80 flex-shrink-0">
-            <div className="bg-white rounded-2xl border border-gray-100 p-5 sticky top-24">
+          <aside className="w-full lg:w-80 flex-shrink-0">
+            <div className="bg-white rounded-2xl border border-gray-100 p-4 lg:p-5 lg:sticky lg:top-24">
               {/* Progress */}
-              <div className="mb-6">
+              <div className="mb-4 lg:mb-6">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm text-gray-600" style={{ fontWeight: 600 }}>اكتمال الإعداد</span>
                   <span className="text-lg text-[#e35654]" style={{ fontWeight: 700 }}>{progress}%</span>
@@ -1483,7 +1494,7 @@ export function CreateHackathon() {
               {/* Sections List — for published hackathons in live-edit mode, only
                   basic info and branding are editable here; the rest is managed from
                   the post-publish "إدارة الهاكاثون" workflow. */}
-              <nav className="space-y-1">
+              <nav ref={sectionsNavRef} className="tab-strip flex lg:block gap-2 lg:gap-0 lg:space-y-1">
                 {visibleSections.map((section) => {
                   const isActive = activeSection === section.id;
                   const isCompleted = isSectionComplete(section.id);
@@ -1493,7 +1504,8 @@ export function CreateHackathon() {
                     <button
                       key={section.id}
                       onClick={() => goToSection(section.id)}
-                      className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm transition-all ${
+                      data-active={isActive}
+                      className={`lg:w-full flex items-center gap-2 lg:gap-3 px-3 lg:px-4 py-2.5 lg:py-3.5 rounded-xl text-sm transition-all ${
                         isActive 
                           ? 'bg-gradient-to-l from-[#fef2f2] to-[#fee2e2] text-[#e35654] border border-[#e35654]/20' 
                           : 'text-gray-600 hover:bg-gray-50'
@@ -1519,7 +1531,7 @@ export function CreateHackathon() {
               </nav>
  
               {/* Info Box */}
-              <div className="mt-6 p-4 rounded-xl bg-blue-50 border border-blue-100">
+              <div className="mt-4 lg:mt-6 p-3 lg:p-4 rounded-xl bg-blue-50 border border-blue-100">
                 <div className="flex items-start gap-2">
                   <Info className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
                   <p className="text-xs text-blue-900 leading-relaxed">
@@ -1531,8 +1543,8 @@ export function CreateHackathon() {
           </aside>
  
           {/* Main Content */}
-          <main className="flex-1">
-            <div className="bg-white rounded-2xl border border-gray-100 p-8">
+          <main className="flex-1 min-w-0">
+            <div className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-8">
               {/* Basic Info Section */}
               {activeSection === 'basic' && (
                 <div>
@@ -1715,7 +1727,7 @@ export function CreateHackathon() {
                         🌐 هاكاثون عبر الإنترنت — لا يحتاج مدينة أو عنوان
                       </div>
                     ) : form.type === 'حضوري' ? (
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-sm text-gray-700 mb-2" style={{ fontWeight: 600 }}>
                             المدينة <span className="text-red-500">*</span>
@@ -1768,7 +1780,7 @@ export function CreateHackathon() {
                     ) : null}
 
                     {/* Dates */}
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm text-gray-700 mb-2" style={{ fontWeight: 600 }}>
                           تاريخ البدء <span className="text-red-500">*</span>
@@ -1827,7 +1839,7 @@ export function CreateHackathon() {
                           return (
                             <div
                               key={m.key}
-                              className={`flex items-start gap-3 p-4 border rounded-xl bg-gray-50 ${
+                              className={`flex flex-wrap sm:flex-nowrap items-start gap-3 p-4 border rounded-xl bg-gray-50 ${
                                 err ? 'border-red-300' : 'border-gray-200'
                               }`}
                             >
@@ -1838,7 +1850,7 @@ export function CreateHackathon() {
                               <span className="flex-1 text-sm text-gray-900 pt-1.5" style={{ fontWeight: 600 }}>
                                 {m.label}
                               </span>
-                              <div className="flex flex-col items-end">
+                              <div className="w-full sm:w-auto flex flex-col items-end">
                                 {err && (
                                   <p className="text-xs text-red-600 mb-1.5 max-w-56 text-right">{err}</p>
                                 )}
@@ -1846,7 +1858,7 @@ export function CreateHackathon() {
                                   type="datetime-local"
                                   value={form[m.key]}
                                   onChange={(e) => updateForm(m.key, e.target.value)}
-                                  className={`w-56 px-3 py-2 rounded-lg border bg-white text-sm focus:outline-none ${
+                                  className={`w-full sm:w-56 px-3 py-2 rounded-lg border bg-white text-sm focus:outline-none ${
                                     err ? 'border-red-300 focus:border-red-500' : 'border-gray-200 focus:border-[#e35654]'
                                   }`}
                                 />
@@ -1858,7 +1870,7 @@ export function CreateHackathon() {
                     </div>
  
                     {/* Organizer Info */}
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm text-gray-700 mb-2" style={{ fontWeight: 600 }}>
                           اسم المنظم (يظهر للجمهور) <span className="text-red-500">*</span>
@@ -1934,11 +1946,11 @@ export function CreateHackathon() {
                             // Collapsed (saved) summary view
                             if (!isExpanded) {
                               return (
-                                <div key={organizer.id} className="border-2 border-gray-200 rounded-xl p-4 bg-white flex items-center gap-4 hover:border-[#e35654] transition-all">
+                                <div key={organizer.id} className="border-2 border-gray-200 rounded-xl p-4 bg-white flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 hover:border-[#e35654] transition-all">
                                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#e35654] to-[#cc4a48] text-white flex items-center justify-center text-sm flex-shrink-0" style={{ fontWeight: 700 }}>
                                     {(organizer.name || '?').charAt(0)}
                                   </div>
-                                  <div className="flex-1 min-w-0">
+                                  <div className="flex-1 min-w-[75%] sm:min-w-0">
                                     <div className="flex items-center gap-2 flex-wrap">
                                       <span className="text-sm text-gray-900" style={{ fontWeight: 600 }}>{organizer.name}</span>
                                       <span className={`px-2 py-0.5 rounded text-[10px] ${isManager ? 'bg-[#e35654]/10 text-[#e35654]' : 'bg-gray-100 text-gray-600'}`} style={{ fontWeight: 600 }}>
@@ -1955,7 +1967,7 @@ export function CreateHackathon() {
                                     </div>
                                     <div className="text-xs text-gray-500 mt-0.5" dir="ltr">{organizer.email}</div>
                                   </div>
-                                  <span className="text-xs text-gray-400">{organizer.permissions.length} صلاحية</span>
+                                  <span className="flex-1 sm:flex-none text-xs text-gray-400">{organizer.permissions.length} صلاحية</span>
                                   <button
                                     onClick={() => toggleOrganizerExpanded(organizer.id)}
                                     className="px-3 py-2 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-all inline-flex items-center gap-1.5 text-sm"
@@ -2088,7 +2100,7 @@ export function CreateHackathon() {
                                 )}
 
                                 {/* Actions */}
-                                <div className="flex items-center justify-between pt-4 border-t border-gray-200">
+                                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 pt-4 border-t border-gray-200">
                                   <div className="text-xs text-gray-500">
                                     ستُرسل دعوة بالبريد الإلكتروني تحوي رابطاً صالحاً لمدة 7 أيام عند نشر الهاكاثون
                                   </div>
@@ -2137,7 +2149,7 @@ export function CreateHackathon() {
  
                   <div className="space-y-6">
                     {/* Registration Dates */}
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm text-gray-700 mb-2" style={{ fontWeight: 600 }}>
                           فتح التسجيل <span className="text-red-500">*</span>
@@ -2192,7 +2204,7 @@ export function CreateHackathon() {
                     </div>
 
                     {/* Team Size */}
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm text-gray-700 mb-2" style={{ fontWeight: 600 }}>
                           الحد الأقصى لحجم الفريق <span className="text-red-500">*</span>
@@ -2511,7 +2523,7 @@ export function CreateHackathon() {
  
                   <div className="space-y-6">
                     {/* Submission Period */}
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm text-gray-700 mb-2" style={{ fontWeight: 600 }}>
                           بداية تسليم المشاريع <span className="text-red-500">*</span>
@@ -2743,7 +2755,7 @@ export function CreateHackathon() {
                     </div>
 
                     {/* Judging Period */}
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm text-gray-700 mb-2" style={{ fontWeight: 600 }}>
                           بداية التحكيم <span className="text-red-500">*</span>
@@ -2806,7 +2818,7 @@ export function CreateHackathon() {
                         )}
                         {judges.map((judge) => (
                           <div key={judge.id} className="p-4 border-2 border-gray-200 rounded-xl bg-white">
-                            <div className="grid grid-cols-3 gap-3 mb-2">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-2">
                               <div>
                                 <label className="block text-xs text-gray-600 mb-1" style={{ fontWeight: 600 }}>اسم المحكم</label>
                                 <input
@@ -2904,7 +2916,7 @@ export function CreateHackathon() {
                       </div>
                       <button
                         onClick={addPrize}
-                        className="px-4 py-2 rounded-lg bg-[#e35654] text-white text-sm hover:bg-[#cc4a48] transition-all flex items-center gap-2"
+                        className="flex-shrink-0 px-3 sm:px-4 py-2 rounded-lg bg-[#e35654] text-white text-sm hover:bg-[#cc4a48] transition-all flex items-center gap-2"
                         style={{ fontWeight: 600 }}
                       >
                         <Plus className="w-4 h-4" />
@@ -2926,7 +2938,7 @@ export function CreateHackathon() {
                               {index + 1}
                             </div>
                             <div className="flex-1 space-y-4">
-                              <div className="grid grid-cols-2 gap-4">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                   <label className="block text-xs text-gray-700 mb-1" style={{ fontWeight: 600 }}>
                                     المركز <span className="text-red-500">*</span>
@@ -3026,7 +3038,7 @@ export function CreateHackathon() {
                       <h3 className="text-sm text-gray-900" style={{ fontWeight: 700 }}>باقات الرعاية</h3>
                       <button
                         onClick={addSponsorPackage}
-                        className="px-4 py-2 rounded-lg bg-[#e35654] text-white text-sm hover:bg-[#cc4a48] transition-all flex items-center gap-2"
+                        className="flex-shrink-0 px-3 sm:px-4 py-2 rounded-lg bg-[#e35654] text-white text-sm hover:bg-[#cc4a48] transition-all flex items-center gap-2"
                         style={{ fontWeight: 600 }}
                       >
                         <Plus className="w-4 h-4" />
@@ -3068,12 +3080,12 @@ export function CreateHackathon() {
                         };
                         
                         return (
-                          <div key={pkg.id} className={`p-6 border-2 border-gray-200 rounded-xl bg-gradient-to-br ${typeBg[pkg.type] || 'from-purple-50 to-indigo-50'}`}>
-                            <div className="flex items-start gap-4">
+                          <div key={pkg.id} className={`p-4 sm:p-6 border-2 border-gray-200 rounded-xl bg-gradient-to-br ${typeBg[pkg.type] || 'from-purple-50 to-indigo-50'}`}>
+                            <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-4">
                               <div className={`w-12 h-12 rounded-xl text-white flex items-center justify-center text-xl flex-shrink-0 bg-gradient-to-br ${typeColors[pkg.type] || 'from-purple-500 to-indigo-600'}`} style={{ fontWeight: 700 }}>
                                 {typeIcons[pkg.type] || '🎯'}
                               </div>
-                              <div className="flex-1 space-y-5">
+                              <div className="flex-1 min-w-0 space-y-5">
                                 {/* 🧾 معلومات عامة */}
                                 <div className="space-y-3">
                                   <h4 className="text-sm text-gray-900 flex items-center gap-2" style={{ fontWeight: 700 }}>
@@ -3248,11 +3260,11 @@ export function CreateHackathon() {
               )}
  
               {/* Action Buttons */}
-              <div className="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-gray-100">
+              <div className="flex items-center justify-between gap-2 sm:gap-4 mt-8 pt-6 border-t border-gray-100">
                 <button
                   onClick={handlePrevious}
                   disabled={currentIndex === 0}
-                  className={`px-6 py-3 rounded-xl border border-gray-200 transition-all flex items-center gap-2 ${
+                  className={`px-3 sm:px-6 py-3 rounded-xl border border-gray-200 text-sm sm:text-base whitespace-nowrap transition-all flex items-center gap-2 ${
                     currentIndex === 0
                       ? 'text-gray-300 cursor-not-allowed'
                       : 'text-gray-700 hover:bg-gray-50'
@@ -3262,13 +3274,13 @@ export function CreateHackathon() {
                   <ArrowRight className="w-4 h-4" />
                   السابق
                 </button>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
                   {/* "Save draft" button is hidden when editing a published hackathon
                       because there is no draft state to save into. */}
                   {!isPublishedEdit && (
                     <button
                       onClick={handleSaveDraft}
-                      className="px-6 py-3 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 transition-all"
+                      className="px-3 sm:px-6 py-3 rounded-xl border border-gray-200 text-gray-700 text-sm sm:text-base whitespace-nowrap hover:bg-gray-50 transition-all"
                       style={{ fontWeight: 600 }}
                     >
                       حفظ كمسودة
@@ -3278,7 +3290,7 @@ export function CreateHackathon() {
                     <button
                       onClick={handleSaveDraft}
                       disabled={isSaving}
-                      className={`px-8 py-3 rounded-xl text-white transition-all flex items-center gap-2 ${
+                      className={`px-4 sm:px-8 py-3 rounded-xl text-sm sm:text-base whitespace-nowrap text-white transition-all flex items-center gap-2 ${
                         isSaving
                           ? 'bg-gray-300 cursor-not-allowed'
                           : 'bg-[#e35654] hover:shadow-lg hover:shadow-[#e35654]/30'
@@ -3292,7 +3304,7 @@ export function CreateHackathon() {
                     <button
                       onClick={handlePublish}
                       disabled={isSaving}
-                      className={`px-8 py-3 rounded-xl text-white transition-all flex items-center gap-2 ${
+                      className={`px-4 sm:px-8 py-3 rounded-xl text-sm sm:text-base whitespace-nowrap text-white transition-all flex items-center gap-2 ${
                         isSaving
                           ? 'bg-gray-300 cursor-not-allowed'
                           : 'bg-[#e35654] hover:shadow-lg hover:shadow-[#e35654]/30'
@@ -3306,7 +3318,7 @@ export function CreateHackathon() {
                     <button
                       onClick={handleNext}
                       disabled={isSaving}
-                      className={`px-8 py-3 rounded-xl text-white transition-all ${
+                      className={`px-4 sm:px-8 py-3 rounded-xl text-sm sm:text-base whitespace-nowrap text-white transition-all ${
                         isSaving
                           ? 'bg-gray-300 cursor-not-allowed'
                           : 'bg-[#e35654] hover:bg-[#cc4a48]'

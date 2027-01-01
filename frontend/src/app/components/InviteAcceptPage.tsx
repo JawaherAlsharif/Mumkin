@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
-import { Sparkles, CheckCircle2, AlertCircle, Clock } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Clock } from 'lucide-react';
 import { motion } from 'motion/react';
 import { toast } from 'sonner';
 import { ApiError, apiPost } from '../../lib/api';
 import { getToken } from '../../lib/auth';
 import { SECTION_LABELS, type Section } from '../../lib/permissions';
+import { MumkinLogo } from './MumkinLogo';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -231,9 +232,7 @@ export function InviteAcceptPage() {
       >
         {/* Header band */}
         <div className="bg-gradient-to-br from-[#e35654] to-[#cc4a48] px-8 py-6 text-white text-center">
-          <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-3">
-            <Sparkles className="w-7 h-7 text-white" />
-          </div>
+          <MumkinLogo white className="h-20 mx-auto mb-3" />
           <h1 className="text-xl mb-1" style={{ fontWeight: 700 }}>دعوة للانضمام كفريق تنظيم</h1>
           <p className="text-white/80 text-sm">منصة مُمكّن</p>
         </div>

@@ -181,7 +181,7 @@ export function HackathonsExplore() {
             </div>
 
             {/* Type Tabs */}
-            <div className="flex items-center gap-1 bg-gray-100 rounded-xl p-1">
+            <div className="tab-strip flex items-center gap-1 bg-gray-100 rounded-xl p-1">
               {typeOptions.map((t) => (
                 <button
                   key={t}
@@ -203,7 +203,7 @@ export function HackathonsExplore() {
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="appearance-none pl-8 pr-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm text-gray-600 focus:outline-none focus:border-[#e35654] cursor-pointer"
+                className="w-full sm:w-auto appearance-none pl-8 pr-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm text-gray-600 focus:outline-none focus:border-[#e35654] cursor-pointer"
                 style={{ fontWeight: 500 }}
               >
                 {sortOptions.map((o) => (

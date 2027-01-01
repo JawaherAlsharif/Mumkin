@@ -297,7 +297,7 @@ export function ParticipantProfile() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         {/* Profile Header Card */}
         <div className="bg-white rounded-2xl border border-gray-100 p-6 -mt-8 mb-6 shadow-sm">
-          <div className="flex items-end gap-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-end gap-4 sm:gap-5">
             {/* Avatar */}
             <div className="relative group">
               <input
@@ -384,8 +384,8 @@ export function ParticipantProfile() {
             </div>
 
             {/* Info */}
-            <div className="flex-1">
-              <div className="flex items-start justify-between mb-4">
+            <div className="w-full sm:w-auto sm:flex-1">
+              <div className="flex items-start justify-between gap-3 mb-4">
                 <div>
                   <h1 className="text-gray-900 mb-1" style={{ fontWeight: 800, fontSize: '1.6rem' }}>
                     {fullName}
@@ -396,7 +396,7 @@ export function ParticipantProfile() {
                 {!isEditing ? (
                   <button
                     onClick={handleEdit}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 text-sm hover:border-[#e35654] hover:text-[#e35654] hover:bg-[#fef2f2] transition-all"
+                    className="flex items-center gap-2 px-3 sm:px-5 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 text-sm hover:border-[#e35654] hover:text-[#e35654] hover:bg-[#fef2f2] transition-all"
                     style={{ fontWeight: 600 }}
                   >
                     <Edit3 className="w-4 h-4" />
@@ -407,7 +407,7 @@ export function ParticipantProfile() {
                     <button
                       onClick={handleSave}
                       disabled={saving}
-                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#e35654] text-white text-sm hover:bg-[#cc4a48] transition-all disabled:opacity-50"
+                      className="flex items-center gap-2 px-3 sm:px-5 py-2.5 rounded-xl bg-[#e35654] text-white text-sm hover:bg-[#cc4a48] transition-all disabled:opacity-50"
                       style={{ fontWeight: 600 }}
                     >
                       <Save className="w-4 h-4" />
@@ -415,7 +415,7 @@ export function ParticipantProfile() {
                     </button>
                     <button
                       onClick={handleCancel}
-                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 text-sm hover:bg-gray-50 transition-all"
+                      className="flex items-center gap-2 px-3 sm:px-5 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 text-sm hover:bg-gray-50 transition-all"
                       style={{ fontWeight: 600 }}
                     >
                       <X className="w-4 h-4" />
@@ -426,7 +426,7 @@ export function ParticipantProfile() {
               </div>
 
               {/* Quick Stats */}
-              <div className="grid grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {statCards.map((stat, index) => (
                   <div key={index} className="bg-gray-50 rounded-xl p-3.5 border border-gray-100 hover:shadow-md transition-all">
                     <div
@@ -460,7 +460,7 @@ export function ParticipantProfile() {
         </div>
 
         {/* Tabs */}
-        <div className="flex items-center gap-6 mb-6 border-b border-gray-200">
+        <div className="tab-strip flex items-center gap-6 mb-6 border-b border-gray-200">
           {[
             { key: 'info', label: 'المعلومات الشخصية' },
             { key: 'skills', label: 'المهارات' },
@@ -490,7 +490,7 @@ export function ParticipantProfile() {
                 معلومات الحساب
               </h2>
 
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                 {/* First Name */}
                 <div>
                   <label className="flex items-center gap-2 text-sm text-gray-700 mb-2" style={{ fontWeight: 600 }}>
@@ -628,7 +628,7 @@ export function ParticipantProfile() {
                 </div>
 
                 {/* Bio */}
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <label className="flex items-center gap-2 text-sm text-gray-700 mb-2" style={{ fontWeight: 600 }}>
                     <User className="w-4 h-4" />
                     نبذة تعريفية
@@ -704,7 +704,7 @@ export function ParticipantProfile() {
           )}
 
           {activeTab === 'stats' && (
-            <div className="grid grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
               {statCards.map((stat, index) => (
                 <div
                   key={index}

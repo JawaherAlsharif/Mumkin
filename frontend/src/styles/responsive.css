@@ -1,0 +1,171 @@
+/* Helpers that fit the existing pages to phones and tablets. Nothing here applies to laptop widths. */
+
+/* A row of tabs or filters that scrolls sideways instead of wrapping or getting cut. */
+@media (max-width: 1023px) {
+  .tab-strip {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .tab-strip > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* Dashboard banners: the floating icons stay above and below the text instead of on top of it. */
+@media (max-width: 1023px) {
+  .hero-shapes > :nth-child(n + 2):not(:nth-child(7)),
+  .hero-icons > :nth-child(3),
+  .hero-icons > :nth-child(4),
+  .hero-icons > :nth-child(9),
+  .hero-icons > :nth-child(10) {
+    display: none;
+  }
+  .hero-shapes > :nth-child(1) {
+    top: 2.5rem;
+    left: 32%;
+  }
+  .hero-shapes > :nth-child(7) {
+    top: 1.75rem;
+    left: 66%;
+  }
+  .hero-icons > :nth-child(1) {
+    top: 2rem;
+    right: 8%;
+  }
+  .hero-icons > :nth-child(2) {
+    top: 2.25rem;
+    left: 9%;
+  }
+  .hero-icons > :nth-child(7) {
+    top: 1rem;
+  }
+  .hero-icons > :nth-child(5) {
+    bottom: 1.5rem;
+    right: 12%;
+  }
+  .hero-icons > :nth-child(6) {
+    bottom: 1.25rem;
+    left: 10%;
+  }
+  .hero-icons > :nth-child(8) {
+    bottom: 1rem;
+    left: 46%;
+  }
+}
+
+/* Long emails and links wrap, and fields shrink with their row instead of widening it. */
+@media (max-width: 1023px) {
+  body {
+    overflow-wrap: break-word;
+  }
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+}
+
+/* iPhone zooms the whole page when a field smaller than 16px is focused. */
+@media (max-width: 1023px) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Buttons that appear on mouse hover are always visible on touch screens. */
+@media (hover: none) {
+  [class*="group-hover:opacity-100"]:not(button.absolute) {
+    opacity: 1;
+  }
+}
+
+/* Management tables become a list of cards: the first cell is the card title, the rest are label and value. */
+@media (max-width: 1023px) {
+  .stack-table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table td {
+    display: block;
+  }
+  .stack-table thead {
+    display: none;
+  }
+  .stack-table tbody:not(:empty) {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: #f9fafb;
+  }
+  .stack-table tr {
+    min-width: 0;
+    padding: 0.5rem 1rem;
+    border: 1px solid #f3f4f6;
+    border-radius: 1rem;
+    background: #fff;
+  }
+  .stack-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-width: 0;
+    padding: 0.5rem 0;
+  }
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: #9ca3af;
+  }
+  .stack-table td.cell-title {
+    justify-content: flex-start;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .stack-table td.cell-select {
+    float: left;
+    padding-top: 0.75rem;
+  }
+  .stack-table td.cell-photo {
+    float: right;
+    margin-left: 0.75rem;
+  }
+  .stack-table td.cell-photo + td.cell-title {
+    min-height: 3.5rem;
+  }
+  .stack-table td:not([data-label]):not(.cell-title):not(.cell-select):not(.cell-photo) {
+    justify-content: flex-end;
+  }
+  .stack-table td:not(.cell-title) > * {
+    min-width: 0;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .stack-table tbody:not(:empty) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* Notifications: in right-to-left pages the library pushes them past the edge of a phone screen. */
+@media (max-width: 600px) {
+  html [data-sonner-toaster] {
+    width: auto;
+  }
+}
+
+/* Tablets held sideways: tighter table cells so that the last column is not cut. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .stack-table th,
+  .stack-table td {
+    padding-inline: 0.75rem;
+  }
+}
